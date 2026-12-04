@@ -487,7 +487,7 @@ function melee(q){
   let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!q.pinned&&Math.abs(da)>1.2)continue;
   dmgZ(z,50*q.dmgM,q);kb(z,dx,dy,90)}
  if(q.pinned){const g=q.pinned;g.pin=null;q.pinned=null;q.imm=2.5;g.stun2=1.4;g.cd=Math.max(g.cd||0,4);dmgZ(g,70*q.dmgM,q);FX.push({x:q.x,y:q.y,R:50,t:.3,T:.3,c:'255,255,255'});banner={t:1.5,txt:'¡Libre!'}}}
-const VER='0.92';
+const VER='0.93';
 const ZN={'%':'Carnicero de ganchos','8':'El Ram','9':'El Trampero','!':'El Dominante','@':'El Espejo','4':'Suicida','5':'El Carnicero','6':'La Cazadora','7':'Licker','1':'El Perseguidor','2':'La Sombra','3':'La Reina de colmena',n:'Infectado',r:'Corredor',t:'Tanque',h:'Cazador',s:'Escupidor',m:'Boomer',w:'Bruja',c:'Carguero',k:'Fumador',a:'Blindado'};
 let lastBy='',RUN=null;
 function zn(z){return z.boss?z.nm:(ZN[z.t]||z.t)}
@@ -3934,7 +3934,7 @@ function tlDay(){const t=tlS(),k=dateKey(0);return t.days[k]=t.days[k]||{s:0,sec
 let TLA=0;
 let AQT=0,AQN=0,AQS=0,AQC=0;
 function aqTick(dt){if(state!='play'){AQT=AQN=AQS=0;return}AQT+=dt;AQN++;AQS+=dt;AQC-=dt;
- if(AQT>=3){const avg=AQS/AQN;AQT=AQN=AQS=0;if(AQC<=0&&avg>.042&&CFG.aq!==false&&lightsOn&&MAPS[mapIdx].dark&&!DEF){lightsOn=false;CFG.lights=false;saveCfg();AQC=10;say('Apagué las luces para que el juego vaya más fluido. Se pueden prender desde Pausa.')}else if(AQC<=0&&avg>.042&&QL()>0&&CFG.aq!==false){CFG.q=QL()-1;lightsOn=CFG.q>=1&&lightsOn;CFG.lights=lightsOn;saveCfg();AQC=10;try{tlS().aq=(tlS().aq||0)+1}catch(_){}say('Bajé la calidad gráfica a '+['Baja','Media'][CFG.q]+' para que el juego vaya más fluido. Se cambia en Ajustes.')}}}
+ if(AQT>=2){const avg=AQS/AQN;AQT=AQN=AQS=0;if(AQC<=0&&avg>.042&&CFG.aq!==false&&lightsOn&&MAPS[mapIdx].dark&&!DEF){lightsOn=false;CFG.lights=false;saveCfg();AQC=4;say('Apagué las luces para que el juego vaya más fluido. Se pueden prender desde Pausa.')}else if(AQC<=0&&avg>.042&&QL()>0&&CFG.aq!==false){CFG.q=QL()-1;lightsOn=CFG.q>=1&&lightsOn;CFG.lights=lightsOn;saveCfg();AQC=4;try{tlS().aq=(tlS().aq||0)+1}catch(_){}say('Bajé la calidad gráfica a '+['Baja','Media'][CFG.q]+' para que el juego vaya más fluido. Se cambia en Ajustes.')}}}
 function tlTick(dt){aqTick(dt);try{if(state!='play')return;const d=tlDay(),p=tlS().perf;d.sec+=dt;p.f++;if(dt>.034)p.s++;if(dt>p.w)p.w=+dt.toFixed(3);TLA+=dt;if(TLA>8){TLA=0;saveSv()}}catch(_){}}
 function tlRun(m,o){try{const t=tlS();tlDay().r++;t.runs.push(Object.assign({t:Date.now()/1000|0,m,q:QL()},o));if(t.runs.length>80)t.runs.shift();saveSv()}catch(_){}}
 function tlErr(e){try{const t=tlS();t.errs.push(String(e).slice(0,160));if(t.errs.length>5)t.errs.shift();saveSv()}catch(_){}}

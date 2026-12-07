@@ -55,8 +55,8 @@ cv.addEventListener('pointerdown',e=>{
  if(state=='upg'){if(x>=W/2-70&&x<=W/2+70&&y>=420&&y<=458){state='menu';return}
   UPG.forEach((u,i)=>{const col=i%2,row=i/2|0,bx=W/2-455+col*470,by=96+row*78;if(x>=bx&&x<=bx+440&&y>=by&&y<=by+70)buyUp(i)});return}
  if(state=='settings'){const rx=(W-560)/2;
-  SETROWS.forEach((r,i)=>{const ry=52+i*30;if(x>=rx&&x<=rx+560&&y>=ry&&y<=ry+27){r[2]();saveCfg();sfx('click')}});
-  if(x>=W/2-70&&x<=W/2+70&&y>=446&&y<=484)state=setBack;else if(x>=W/2-262&&x<=W/2-92&&y>=446&&y<=484){sfx('click');tlCopy()}else if(x>=W/2+92&&x<=W/2+262&&y>=446&&y<=484){sfx('click');tlFeedback()}
+  SETROWS.forEach((r,i)=>{const ry=50+i*27;if(x>=rx&&x<=rx+560&&y>=ry&&y<=ry+24){r[2]();saveCfg();sfx('click')}});
+  if(x>=W/2-70&&x<=W/2+70&&y>=462&&y<=500)state=setBack;else if(x>=W/2-262&&x<=W/2-92&&y>=462&&y<=500){sfx('click');tlCopy()}else if(x>=W/2+92&&x<=W/2+262&&y>=462&&y<=500){sfx('click');tlFeedback()}
   return}
  if(state=='pause'){const bx=W/2-130;
   if(x>=bx&&x<=bx+260){if(y>=H/2-40&&y<=H/2+4)state='play';else if(y>=H/2+14&&y<=H/2+58){quitRun();start()}else if(y>=H/2+68&&y<=H/2+112){quitRun();state='menu'}else if(y>=H/2+122&&y<=H/2+166)toggleLights();else if(y>=H/2+176&&y<=H/2+220){setBack='pause';state='settings'}}
@@ -149,8 +149,8 @@ function menuKey(e){const c=e.code;
  else if(state=='over'){if(c=='KeyR')start();else if(c=='KeyM'||c=='Escape'||c=='Backspace')state=CAMP?'camp':DAILY?'daily':'menu';else if(c=='KeyC')copyReport()}}
 const WP={pistol:{name:'Pistola',cd:.4,dmg:22,n:1,sp:.08,life:.6,v:700},rifle:{name:'Rifle',cd:.1,dmg:14,n:1,sp:.24,life:.6,v:700},
  shotgun:{name:'Escopeta',cd:.85,dmg:11,n:6,sp:.55,life:.35,v:650},rocket:{name:'Lanzamisiles',cd:1.3,dmg:70,n:1,sp:.04,life:1.6,v:360,boom:80},
- smg:{name:'Subfusil',cd:.07,dmg:9,n:1,sp:.22,life:.55,v:720},sniper:{name:'Francotirador',cd:1.1,dmg:120,n:1,sp:.01,life:.9,v:1100,pl:3},
- flame:{name:'Lanzallamas',cd:.05,dmg:5,n:1,sp:.6,life:.28,v:330,pl:99},mini:{name:'Minigun',cd:.045,dmg:11,n:1,sp:.34,life:.6,v:760},ice:{name:'Congelador',cd:.11,dmg:7,n:1,sp:.3,life:.42,v:520,pl:1},
+ smg:{name:'Subfusil',cd:.07,dmg:9,n:1,sp:.22,life:.55,v:720},sniper:{name:'Francotirador',cd:1.5,dmg:190,n:1,sp:.01,life:.8,v:1700,pl:3},
+ flame:{name:'Lanzallamas',cd:.05,dmg:9,n:1,sp:.6,life:.34,v:400,pl:99},mini:{name:'Minigun',cd:.045,dmg:11,n:1,sp:.34,life:.6,v:760},ice:{name:'Congelador',cd:.11,dmg:7,n:1,sp:.3,life:.42,v:520,pl:1},
  sword:{name:'Espada',melee:1,cd:.33,dmg:48,R:84,arc:1.9,kb:12,c:'#e8f4ff',shk:1},axe:{name:'Hacha',melee:1,cd:.7,dmg:125,R:92,arc:2.3,kb:40,c:'#ffcf8a',shk:2.5},
  hammer:{name:'Martillo',melee:1,cd:1.1,dmg:210,R:100,arc:6.3,kb:60,stun:.8,c:'#ffb199',shk:5},saw:{name:'Motosierra',melee:1,cd:.07,dmg:11,R:64,arc:1.6,kb:2,c:'#ffe08a',shk:.4},
  aurora:{name:'Cañón Aurora',cd:.055,dmg:20,n:1,sp:.015,life:.75,v:1300,pl:99}};
@@ -178,7 +178,7 @@ const isM=p=>!!(WP[p.weapon]&&WP[p.weapon].melee);
 function start(){
  DM=dmBuild(DAILY);dRes=null;setMap(CAMP?CAMP.lv.map:DAILY?DAILY.map:Math.random()*MAPS.length|0);MAPS.forEach(m=>{if(m._d==null)m._d=m.dark;m.dark=m._d});if(DM.dark)MAPS[mapIdx].dark=Math.min(.85,MAPS[mapIdx]._d+.25);
  NH=mode==3?2:1;P=sel.map((ci,i)=>{const ch=CHARS[ci],p={...defs[i],i,...ch,x:WW/2-40+i*80,y:WH/2,r:12,hp:100,maxhp:100,down:false,fx:i?-1:1,fy:0,cd:0,ammo:0,rev:0,kills:0,hit:0,flash:0,ph:0,boost:0,weapon:'pistol',dmgM:1,rateM:1,spd:170,pierce:0,multi:1,regen:0,revT:3,magnet:0,nova:0,novaT:5,up:{},cards:null,pick:-1,item:'gren',itemN:2,itc:0,mc:0,imm:0,spec:0,shop:[],bought:[],ready:false};ch.init(p);applyMeta(p);p.maxhp=Math.round(p.maxhp*DM.php);p.hp=p.maxhp;p.dmgM*=DM.dmg;if(DM.wp)p.weapon=DM.wp;p.ai=mode==2&&i==1;return p});
- Z=[];B=[];I=[];FX=[];ACID=[];TRP=[];TM=[];GR=[];FIRE=[];TUR=[];DN=[];PART=[];CORP=[];shake=0;coins=0;earned=0;cPrev=0;paid=false;OBJ=null;cleared=false;hordeT=null;hordeN=0;pendShop=false;xp=0;level=1;xpNext=xpFor(1);wave=CAMP?CAMP.lv.off:0;toSpawn=0;spawnT=0;breakT=2;time=0;state='play';introSay=null;banner={t:3,txt:CAMP?CAMP.lv.n:(DAILY?'Desafío diario · '+DAILY.mods.map(m=>DMODS[m].n).join(' + '):'Escenario: '+MAPS[mapIdx].n)};tutI=0;tutT=0;tutD=0;tutPx=null;tutOk=0;PINGS=[];SLASH=[];BAR=[];placeBarrels();
+ Z=[];B=[];I=[];FX=[];ACID=[];TRP=[];TM=[];GR=[];FIRE=[];TUR=[];DN=[];PART=[];CORP=[];shake=0;coins=0;earned=0;cPrev=0;paid=false;OBJ=null;cleared=false;hordeT=null;hordeN=0;pendShop=false;xp=0;level=1;xpNext=xpFor(1);lvlGap=0;lvlRun=0;wave=CAMP?CAMP.lv.off:0;toSpawn=0;spawnT=0;breakT=2;time=0;state='play';introSay=null;banner={t:3,txt:CAMP?CAMP.lv.n:(DAILY?'Desafío diario · '+DAILY.mods.map(m=>DMODS[m].n).join(' + '):'Escenario: '+MAPS[mapIdx].n)};tutI=0;tutT=0;tutD=0;tutPx=null;tutOk=0;PINGS=[];SLASH=[];BAR=[];placeBarrels();
  updCam(0,true);RUN={downs:[],wt:{}};lastBy='';
  if(CAMP){campSel=true;campStart()}
  if(DEFSEL&&!CAMP)defInit();else DEF=null;
@@ -411,16 +411,17 @@ const SETROWS=[
  ['Música en partida',()=>CFG.musG?'Sí':'No',()=>{CFG.musG=!CFG.musG}],
  ['Volumen de la música',()=>['Bajo','Medio','Alto'][CFG.vol],()=>{CFG.vol=(CFG.vol+1)%3;applyMusVol()}],
  ['Efectos de sonido',()=>CFG.sfxOn?'Sí':'No',()=>{CFG.sfxOn=!CFG.sfxOn}],
+ ['Escenas cómic',()=>CFG.scnOnce?'Solo la primera vez':'Siempre',()=>{CFG.scnOnce=!CFG.scnOnce}],
  ['Tutorial',()=>CFG.tut?'Sí':'No',()=>{CFG.tut=!CFG.tut}],
  ['Copia de seguridad',()=>'Guardar / Cargar',()=>{BK.pend=null;BK.msg='';state='bkp'}]];
 function drawSettings(){
  ctx.fillStyle='#000d';ctx.fillRect(0,0,W,H);ctx.textAlign='center';
  ctx.fillStyle='#ffd54f';ctx.font='bold 32px system-ui';ctx.fillText('AJUSTES',W/2,44);
- SETROWS.forEach((r,i)=>{const x=(W-560)/2,y=52+i*30;ctx.fillStyle='#22262e';rrp(x,y,560,27,9);ctx.strokeStyle='#445';ctx.lineWidth=1;rrs(x,y,560,27,9);
-  ctx.textAlign='left';ctx.fillStyle='#e8e8e8';ctx.font='15px system-ui';ctx.fillText(r[0],x+16,y+19);
-  ctx.textAlign='right';ctx.fillStyle='#ffd54f';ctx.font='bold 15px system-ui';ctx.fillText(r[1]()+'  ›',x+544,y+19)});
- ctx.textAlign='center';ctx.fillStyle='#22262e';rrp(W/2-70,446,140,38,10);ctx.strokeStyle='#ffd54f';ctx.lineWidth=2;rrs(W/2-70,446,140,38,10);ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.fillText('Volver',W/2,471);for(const[bx,tx]of[[W/2-262,'Copiar datos'],[W/2+92,'Comentario']]){ctx.fillStyle='#1f3b5c';rrp(bx,446,170,38,10);ctx.strokeStyle='#6fb6ff';ctx.lineWidth=2;rrs(bx,446,170,38,10);ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(tx,bx+85,471)}
- ctx.fillStyle='#888';ctx.font='12px system-ui';ctx.fillText('Toca una opción para cambiarla',W/2,506)}
+ SETROWS.forEach((r,i)=>{const x=(W-560)/2,y=50+i*27;ctx.fillStyle='#22262e';rrp(x,y,560,24,9);ctx.strokeStyle='#445';ctx.lineWidth=1;rrs(x,y,560,24,9);
+  ctx.textAlign='left';ctx.fillStyle='#e8e8e8';ctx.font='14px system-ui';ctx.fillText(r[0],x+16,y+17);
+  ctx.textAlign='right';ctx.fillStyle='#ffd54f';ctx.font='bold 14px system-ui';ctx.fillText(r[1]()+'  ›',x+544,y+17)});
+ ctx.textAlign='center';ctx.fillStyle='#22262e';rrp(W/2-70,462,140,38,10);ctx.strokeStyle='#ffd54f';ctx.lineWidth=2;rrs(W/2-70,462,140,38,10);ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.fillText('Volver',W/2,487);for(const[bx,tx]of[[W/2-262,'Copiar datos'],[W/2+92,'Comentario']]){ctx.fillStyle='#1f3b5c';rrp(bx,462,170,38,10);ctx.strokeStyle='#6fb6ff';ctx.lineWidth=2;rrs(bx,462,170,38,10);ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(tx,bx+85,487)}
+ ctx.fillStyle='#888';ctx.font='12px system-ui';ctx.fillText('Toca una opción para cambiarla',W/2,518)}
 let introT=0,introZ=null;
 function introUpdate(dt){introT-=dt;const z=introZ;
  if(z&&!DEF){const tx=Math.max(0,Math.min(WW-W,z.x-W/2)),ty=Math.max(0,Math.min(WH-H/KY,z.y-H/KY/2-(z.tag?70/KY:0))),k=Math.min(1,dt*3);cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k}
@@ -456,7 +457,8 @@ function dtStep(dt){if(dtI>=DTIPS.length||state!='play')return;dtT+=dt;
   if(dtOk){dtOk-=dt;if(dtOk<=0){dtOk=0;dtT=0;dtI++}}else if(dtT>25){dtT=0;dtI++}}
  else if(dtT>7){dtT=0;dtI++}
  if(dtI>=DTIPS.length){SAVE.def.dtut=1;saveSv()}}
-function xpFor(lv){let b=8;for(let i=1;i<lv;i++)b=Math.round(b*1.35+4);return Math.round(b*(1+2.2*Math.max(0,8-lv)/7))}
+function xpFor(lv){let b=8;for(let i=1;i<lv;i++)b=Math.round(b*1.35+4);return Math.round(b*(1+2.8*Math.max(0,8-lv)/7))}
+let lvlGap=0,lvlRun=0;
 function xpForD(lv){let b=6;for(let i=1;i<lv;i++)b=Math.round(b*1.22+2);return Math.round(b*(1+1.5*Math.max(0,6-lv)/5))}
 const TIPS=[()=>'Muévete con el joystick táctil (o WASD / flechas)',
  ()=>CFG.aim?'Dispara con el botón FUEGO (F / Enter)':'Disparas solo al zombi más cercano que puedas ver',
@@ -487,7 +489,7 @@ function melee(q){
   let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!q.pinned&&Math.abs(da)>1.2)continue;
   dmgZ(z,50*q.dmgM,q);kb(z,dx,dy,90)}
  if(q.pinned){const g=q.pinned;g.pin=null;q.pinned=null;q.imm=2.5;g.stun2=1.4;g.cd=Math.max(g.cd||0,4);dmgZ(g,70*q.dmgM,q);FX.push({x:q.x,y:q.y,R:50,t:.3,T:.3,c:'255,255,255'});banner={t:1.5,txt:'¡Libre!'}}}
-const VER='0.93';
+const VER='0.94';
 const ZN={'%':'Carnicero de ganchos','8':'El Ram','9':'El Trampero','!':'El Dominante','@':'El Espejo','4':'Suicida','5':'El Carnicero','6':'La Cazadora','7':'Licker','1':'El Perseguidor','2':'La Sombra','3':'La Reina de colmena',n:'Infectado',r:'Corredor',t:'Tanque',h:'Cazador',s:'Escupidor',m:'Boomer',w:'Bruja',c:'Carguero',k:'Fumador',a:'Blindado'};
 let lastBy='',RUN=null;
 function zn(z){return z.boss?z.nm:(ZN[z.t]||z.t)}
@@ -636,12 +638,7 @@ const CAMPS=[{id:'brote',nm:'EL BROTE',sub:'Villa Aurora · Día Cero',levels:[
    ['marcos','Hay una salita sanitaria acá cerca. Si queda alguien en pie, va a estar ahí.'],
    ['amelie','Vamos. Y si encuentro un mate, es mío.']]},
  {n:'La salita',scn:'brote_2',map:3,off:1,waves:4,picks:1,coins:30,cans:[2],canTxt:'suministros',goal:'Junta los 3 suministros de la salita',unlock:'lujan',
-  pre:[['nar','Salita Sanitaria Virgen de Luján. Cerrada por reformas desde 2019. Eso dicen los carteles.'],
-   ['marcos','Hay luz adentro. Alguien está vivo.'],
-   ['lujan','¡No entren! ¡Están todos afuera y yo estoy adentro, y quiero seguir así!'],
-   ['amelie','Esta mujer entiende la gravedad de la situación.'],
-   ['lujan','Soy Luján, enfermera. Hay que juntar suministros del depósito y me quedé sin escolta.'],
-   ['marcos','Nosotros somos la escolta. Sin cobrar.']],
+  pre:[['nar','Salita Sanitaria Virgen de Luján. Cerrada por reformas desde 2019. Eso dicen los carteles.'],['lujan','¡No entren! ¡Están todos afuera y yo estoy adentro, y quiero seguir así!'],['amelie','Esta mujer entiende la gravedad de la situación.'],['lujan','Soy Luján, enfermera. Hay que juntar suministros del depósito y me quedé sin escolta.'],['marcos','Nosotros somos la escolta. Sin cobrar.']],
   post:[['lujan','Tengo gasas, vendas, y... siete paquetes de yerba. Prioridades.'],
    ['marcos','Bienvenida al equipo, Luján.'],
    ['lujan','Yo curo, ustedes disparan. Y nadie se queja si me duermo parada.']]},
@@ -714,43 +711,22 @@ const CAMPS=[{id:'brote',nm:'EL BROTE',sub:'Villa Aurora · Día Cero',levels:[
    ['amelie','Es un plan. No un buen plan. Pero es un plan.'],
    ['maxi','Chicos... gracias por no entregarme.'],
    ['micaela','Callate y agarrá algo para disparar, pibe.']],
-  post:[['nar','El helicóptero se desploma sobre el mar. En el horizonte, el sol empieza a asomar.'],
-   ['marcos','¿Todos bien?'],['lujan','Contando... uno, dos, tres, cuatro, cinco. No falta nadie.'],
-   ['amelie','Mi primer viaje a Argentina. Ocho sobre diez: comida excelente, zombies excesivos.'],
-   ['radio','Aquí Sede Central Neurotex. Sabemos que tienen al portador. No es el único brote. Los esperamos en la ciudad.'],
-   ['maxi','¿Otra sede? ¿Hay más?'],
-   ['marcos','Entonces seguimos. Por Maxi. Por Villa Aurora.'],
-   ['nar','FIN DE «EL BROTE». CONTINUARÁ EN «LA SEDE».']]}
+  post:[['nar','El helicóptero se desploma sobre el mar. En el horizonte, el sol empieza a asomar.'],['marcos','¿Todos bien?'],['maxi','Sigo entero. Creo.'],['micaela','Guarden la radio. Quiero saber qué frecuencia usa la Sede.']]}
 ]}];
 CAMPS.push({id:'sede',nm:'LA SEDE',sub:'Ciudad Mirasol · Neurotex',levels:[
  {n:'El desembarco',scn:'sede_1',map:1,off:6,waves:5,picks:3,coins:60,goal:'Sobrevive 5 oleadas',
-  pre:[['nar','Ciudad Mirasol, amanecer. El bote llega al puerto. En el cartel dice «Bienvenidos». Alguien le agregó «a su fin».'],
-   ['marcos','Bajamos de a uno y sin hacer ruido.'],
-   ['amelie','Marcos, hay una persona comiéndose un colectivo.'],
-   ['marcos','Bueno, hacemos ruido, pero con puntería.'],
-   ['maxi','Si los infectados me siguen, ¿puedo al menos elegir hacia dónde corremos?'],
-   ['micaela','Hacia donde haya menos zombies, pibe. Que es hacia ningún lado.']],
+  pre:[['micaela','Hacia donde haya menos zombies, pibe. Que es hacia ningún lado.'],['lujan','Revisen las mochilas: gasas, agua y balas. En Mirasol no hay farmacia de turno.'],['marcos','Formación cerrada. Maxi, en el medio.'],['maxi','¿Siempre en el medio? Qué fama la mía.']],
   post:[['lujan','Todos enteros. Mi récord para un lunes.'],
    ['amelie','Es martes.'],
    ['lujan','Para mí sigue siendo lunes.'],
    ['marcos','La Sede de Neurotex queda en el centro. Vamos por la avenida.']]},
  {n:'La avenida',scn:'sede_2',map:0,off:7,waves:5,picks:3,coins:80,cans:[3],canTxt:'tarjetas de acceso',horde:[4],goal:'Junta las 3 tarjetas de acceso de los taxis (oleada 3)',
-  pre:[['nar','La Avenida Libertador de Mirasol. Mil quinientos autos, cero conductores.'],
-   ['micaela','La torre de Neurotex tiene lectores de tarjeta. Los taxistas de la zona tenían pase de visita. Hay que revisar los taxis.'],
-   ['amelie','¿Revisar los taxis? ¿En medio de esto?'],
-   ['marcos','Los taxistas siempre guardan todo en la guantera. Es una ley no escrita.'],
-   ['maxi','Y cuidado que se escucha algo en el baúl del segundo auto...']],
+  pre:[['micaela','Necesitamos tres tarjetas de acceso. Cada taxi abierto puede tener una: guanteras, visores, todo.'],['amelie','Primera vez que busco algo en un taxi y nadie me cobra la bajada de bandera.'],['lujan','Si un auto respira, no lo abran.']],
   post:[['micaela','Tres tarjetas. Una dice «Visita – Almuerzo con el Director».'],
    ['lujan','Qué buen provecho les habrá hecho.'],
    ['marcos','Entramos por el subte. Es la única vía que no está cortada.']]},
  {n:'El subte',scn:'sede_3',map:6,off:8,waves:5,picks:4,coins:100,gen:[3],witch:[4],unlock:'tony',goal:'Protege el generador en la oleada 3',
-  pre:[['nar','Estación Plaza Mirasol. El último tren salió hace cuatro días. El próximo, según el cartel, «llega en cualquier momento».'],
-   ['micaela','Si arranco el generador, vuelve la luz y se abren los molinetes. Necesito que me cuiden.'],
-   ['tony','¡Eh! ¡Alto ahí! ¿Tienen tarjeta de acceso a la zona restringida?'],
-   ['marcos','¿Vos quién sos?'],
-   ['tony','Rubén, pero me dicen Tony. Veintidós años como vigilador de Neurotex. Medalla al empleado del mes. Tres veces.'],
-   ['amelie','¿Y dónde estabas cuando empezó todo esto?'],
-   ['tony','Dormido en la garita. Me despertaron los gritos. Pensé que era el cambio de turno.']],
+  pre:[['micaela','Si arranco el generador, vuelve la luz y se abren los molinetes. Necesito que me cuiden.'],['amelie','¿Y dónde estabas cuando empezó todo esto?'],['tony','Dormido en la garita. Me despertaron los gritos. Pensé que era el cambio de turno.']],
   post:[['micaela','¡Luz! ¡Se abren los molinetes!'],
    ['tony','Voy con ustedes. Conozco la Sede de memoria. Bueno, de la garita para afuera.'],
    ['lujan','Es un comienzo.'],
@@ -758,10 +734,7 @@ CAMPS.push({id:'sede',nm:'LA SEDE',sub:'Ciudad Mirasol · Neurotex',levels:[
  {n:'La plaza',scn:'sede_4',map:2,off:9,waves:5,picks:4,coins:120,tanks:[3],goal:'Sobrevive y vence al jefe de la oleada 5',
   boss:{w:5,i:2,hpm:2,nm:'EL INTENDENTE',tag:'JEFE · EMBESTIDA',ds:'«¡Hoy inauguramos... una era de oportunidades!»',
    say:[['intendente','¡QUIERO AGRADECER A TODOS POR ESTAR ACÁ! ¡Y CORTAR LA CINTA!'],['amelie','¿Qué cinta?'],['maxi','¡La cinta de las vallas, Amelie! ¡Está corriendo hacia nosotros!'],['marcos','Embestida. Esquiven la línea roja.']]},
-  pre:[['nar','Plaza Mirasol. En el centro, un escenario armado para «La Gran Inauguración». Nadie vino. Salvo uno.'],
-   ['tony','Ese es el Intendente. Lo vi mil veces en los actos de Neurotex.'],
-   ['marcos','¿Qué hace acá?'],
-   ['tony','Inaugura. Siempre inaugura.']],
+  pre:[['marcos','¿Qué hace un intendente en una plaza vacía?'],['tony','Inaugura. Una vez inauguró una rotonda dos veces. La segunda, con zombis.'],['amelie','Si embiste, me tiro para un costado. Después hablamos de mis planes de vida.']],
   post:[['lujan','Se olvidó el discurso.'],
    ['tony','Siempre se olvida de la parte donde dice la verdad.'],
    ['micaela','En el podio hay un mapa. Marcó el sanatorio con un círculo rojo.'],
@@ -769,23 +742,14 @@ CAMPS.push({id:'sede',nm:'LA SEDE',sub:'Ciudad Mirasol · Neurotex',levels:[
  {n:'El sanatorio',scn:'sede_5',map:3,off:10,waves:5,picks:5,coins:140,cans:[2],canTxt:'suministros',tanks:[4],goal:'Junta los suministros (oleada 2) y vence al jefe de la oleada 5',
   boss:{w:5,i:1,hpm:2.1,nm:'LA ENFERMERA JEFA',tag:'JEFE · REINA ÁCIDA',ds:'«A ver, ¿quién se saltó la fila?»',
    say:[['enfermera','¿TIENEN TURNO? ¿TRAJERON LOS ESTUDIOS? ¡VUELVAN MAÑANA!'],['lujan','Es ella. Siempre decía lo mismo.'],['tony','Qué mujer encantadora.']]},
-  pre:[['nar','Sanatorio Santa Rita. Horario de visita: de 16 a 18. Hoy se admite cualquiera.'],
-   ['lujan','Conozco este lugar. Hice una guardia acá. Las enfermeras eran un amor. Salvo la jefa.'],
-   ['ibarra','¿Me escuchan? Soy la doctora Ibarra, de Neurotex. Desde el sanatorio puedo ayudarlos. Pero necesito que traigan suministros del depósito.'],
-   ['marcos','¿Y por qué nos vamos a fiar de alguien de Neurotex?'],
-   ['ibarra','Porque estoy encerrada en un cuarto con tres infectados y un sueldo que no vale nada.'],
-   ['amelie','Tiene un punto.']],
+  pre:[['marcos','¿Y por qué nos vamos a fiar de alguien de Neurotex?'],['ibarra','Porque estoy encerrada en un cuarto con tres infectados y un sueldo que no vale nada.'],['amelie','Tiene un punto.']],
   post:[['ibarra','Gracias. Les cuento algo que no debería: la Sede soltó el virus a propósito. Es una prueba de la vacuna.'],
    ['marcos','¿A propósito?'],
    ['ibarra','Y Maxi es la clave. Pero la fórmula completa no está en la Sede. Se la llevó... su madre.'],
    ['maxi','¿Mi mamá? ¿Está viva?'],
    ['ibarra','Eso les cuento cuando lleguen al parque industrial. No es seguro hablar por acá.']]},
  {n:'La estación',scn:'sede_6',map:4,off:10,waves:6,picks:5,coins:160,cans:[2,4],canTxt:'combustible',horde:[5],goal:'Junta combustible en las oleadas 2 y 4',
-  pre:[['nar','La estación de servicio «El Cruce». Café, baño limpio y, hoy, cero atención al cliente.'],
-   ['micaela','El camión que nos lleva al parque industrial está sin combustible.'],
-   ['amelie','¿Y la nafta?'],
-   ['marcos','En los bidones que dejaron los playeros. Si los dejaron.'],
-   ['tony','Los playeros siempre dejan reserva. Yo puse la mía en el baúl, por si acaso.']],
+  pre:[['marcos','Los bidones están en el galpón del fondo. Si los dejaron.'],['amelie','Cada «si los dejaron» me baja la presión.'],['lujan','Hagan poco ruido: si se juntan más, nos arruinan el almuerzo.']],
   post:[['micaela','Tanque lleno. El camión arranca.'],
    ['maxi','Chicos... tengo miedo. De lo que digan sobre mi mamá.'],
    ['lujan','Con miedo y todo, vamos para adelante. Eso hacen los valientes.'],
@@ -793,10 +757,7 @@ CAMPS.push({id:'sede',nm:'LA SEDE',sub:'Ciudad Mirasol · Neurotex',levels:[
  {n:'El parque industrial',scn:'sede_7',map:1,off:11,waves:6,picks:6,coins:180,gen:[3],tanks:[2],witch:[5],goal:'Protege el generador (oleada 3) y vence al jefe de la oleada 6',
   boss:{w:6,i:0,hpm:2.3,nm:'EL GERENTE DE PLANTA',tag:'JEFE · TITÁN',ds:'«Productividad ante todo. Ustedes, también.»',
    say:[['gerente','HOY SE TRABAJA HASTA LA ÚLTIMA OLEADA. ¡LOS HAGO PRODUCTIVOS A TODOS!'],['amelie','Tengo ganas de renunciar. En serio.'],['marcos','Titán con corbata. Pisotones.']]},
-  pre:[['nar','Parque industrial Neurotex. Cuatro galpones, una chimenea y un cartel que dice «Seguridad ante todo».'],
-   ['ibarra','Estoy en la oficina del segundo piso. Necesito que el generador de emergencia aguante para abrir la puerta.'],
-   ['micaela','Cuiden esa máquina como si fuera un auto prestado.'],
-   ['tony','Chicos, el Gerente de Planta no duerme nunca. Cuidado.']],
+  pre:[['micaela','Cuiden esa máquina como si fuera un auto prestado.'],['marcos','Cuatro galpones, un solo camino. Si cae el generador, la puerta de Ibarra no abre.'],['amelie','Y un gerente que no duerme. Qué envidia.']],
   post:[['ibarra','Gracias. La verdad: la madre de Maxi se llama Elena. Es la jefa del proyecto. Está en la Zona Cero, al norte. Pero primero tienen que entrar a la torre y destruir los servidores.'],
    ['maxi','¿Y si destruimos los servidores... y perdemos la cura?'],
    ['ibarra','La cura no está en los servidores. Está en ella. Y en vos.'],
@@ -804,132 +765,61 @@ CAMPS.push({id:'sede',nm:'LA SEDE',sub:'Ciudad Mirasol · Neurotex',levels:[
  {n:'La torre Neurotex',scn:'sede_8',scnEnd:'sede_end',map:0,off:12,waves:7,picks:7,coins:200,tanks:[3],witch:[5],horde:[6],goal:'Resiste y vence al jefe final de la oleada 7',
   boss:{w:7,i:9,hpm:2.8,nm:'EL DIRECTOR',tag:'JEFE FINAL · TELETRANSPORTE',ds:'«Bienvenidos a la reunión de las nueve. Llegan tarde.»',
    say:[['director','LLEGAN TARDE. MUY TARDE. TENÍAN QUE ENTREGARME AL PORTADOR HACE UN MES.'],['maxi','Ya me cansé de ser «el portador».'],['director','Vos sos la clave. Tu madre, el problema. Y ustedes... el presupuesto que me sobra.'],['marcos','Es uno solo, y no hace falta que hablemos. Vamos.']]},
-  pre:[['nar','La torre de Neurotex. Sesenta y dos pisos, un solo ascensor y una promesa: «Su próximo ascenso empieza acá».'],
-   ['marcos','Piso por piso. Sin atajos.'],
-   ['amelie','En mi trabajo anterior también había un solo ascensor y nunca funcionaba.'],
-   ['tony','Esto no es un ascensor. Es una trampa con música funcional.']],
-  post:[['nar','El Director cae. Los servidores se apagan. En el piso más alto, una pantalla se enciende por última vez.'],
-   ['elena','Maxi... si ves esto, es que llegaste. No confíes en la Dra. Ibarra completa. Te necesito en la Zona Cero. Con tus amigos.'],
-   ['maxi','¿Mamá?'],
-   ['lujan','Ya sabemos adónde vamos.'],
-   ['tony','Este fue el mejor día de mi carrera. Y el peor.'],
-   ['amelie','Ocho de diez para la ciudad: arquitectura buena, zombies otra vez excesivos.'],
-   ['marcos','Seguimos. Por Maxi. Por Elena. Por Mirasol.'],
-   ['nar','FIN DE «LA SEDE». CONTINUARÁ EN «LA CURA».']]}
+  pre:[['marcos','Piso por piso. Sin atajos.'],['amelie','En mi trabajo anterior también había un solo ascensor y nunca funcionaba.'],['maxi','Mi mamá dice que acá se decidió todo. Quiero verlo con mis propios ojos.']],
+  post:[['tony','Se cortó el ascensor. Una pena, la música me gustaba.'],['amelie','Ocho de diez para la torre: arquitectura buena, zombis otra vez excesivos.'],['marcos','Los servidores están apagados. Falta ver qué dejó el Director.']]}
 ]});
 CAMPS.push({id:'cura',nm:'LA CURA',sub:'Zona Cero · Villa Esperanza',levels:[
  {n:'El cordón',scn:'cura_1',map:0,off:13,waves:5,picks:4,coins:220,goal:'Sobrevive 5 oleadas',
-  pre:[['nar','Ruta 9, kilómetro 60. Un cartel: «Zona de cuarentena. Prohibido el paso». Alguien le agregó abajo: «Pase, pero bajo su responsabilidad».'],
-   ['marcos','Es acá. Zona Cero.'],
-   ['tony','El retén está abandonado. Yo en su lugar jamás dejo la garita.'],
-   ['amelie','Tony, vos dormiste en la garita mientras el mundo se acababa.'],
-   ['tony','Por eso lo sé.'],
-   ['maxi','Mi mamá está ahí adentro. A tres kilómetros. Quiero ir ya.'],
-   ['lujan','Vamos todos juntos. Pero ya.']],
+  pre:[['marcos','Es acá. Zona Cero. A partir de ahora, nadie se separa.'],['lujan','Tres kilómetros hasta Villa Esperanza. Agua y botiquín a mano, por si hay que parar.'],['micaela','El retén tiene cámaras viejas. Si alguna prende, nos ven llegar.'],['maxi','Que nos vean. Quiero que sepan que vamos.']],
   post:[['micaela','Despejado. Y dejaron mate en la garita. Todavía está tibio.'],
    ['marcos','Tibio significa que alguien estuvo hace poco.'],
    ['tony','O que el mate es de buena calidad.']]},
  {n:'Villa Esperanza',scn:'cura_2',map:2,off:13,waves:5,picks:4,coins:240,cans:[3],canTxt:'sellos de cuarentena',horde:[4],goal:'Junta los 3 sellos de cuarentena (oleada 3)',
-  pre:[['nar','Villa Esperanza. 1.200 habitantes. Ahora, 1.200 vecinos con muy mal humor.'],
-   ['micaela','Las puertas del pueblo están selladas. Hay tres sellos de cuarentena que abren las barreras. Están en la municipalidad, la farmacia y el club.'],
-   ['amelie','¿Por qué todos los pueblos tienen la farmacia de turno cerrada justo cuando se la necesita?'],
-   ['maxi','Esto es raro. Hay dibujos de nenes en las veredas... todos con una mujer de guardapolvo blanco.']],
-  post:[['marcos','Tres sellos. Las barreras se abren.'],
-   ['maxi','¿Vieron los dibujos? La mujer del guardapolvo...'],
-   ['lujan','Todavía no sabemos nada. Vamos paso a paso.']]},
+  pre:[['micaela','Los sellos están en la municipalidad, la farmacia y el club: uno en cada punta del pueblo.'],['amelie','Sellos y más sellos. En este país hasta el apocalipsis se hace con trámite.'],['lujan','Si ven a alguien que parece vivo, no se acerquen. Casi nunca lo está.']],
+  post:[['maxi','¿Vieron los dibujos? La mujer del guardapolvo...'],['lujan','Todavía no sabemos nada. Vamos paso a paso.']]},
  {n:'La capilla',scn:'cura_3',map:5,off:14,waves:6,picks:5,coins:260,gen:[3],tanks:[4],
   goal:'Protege el generador de las campanas (oleada 3) y vence al jefe de la oleada 6',
   boss:{w:6,i:3,hpm:1.8,nm:'EL PÁRROCO',tag:'JEFE · NECROMANTE',ds:'«Hermanos, hoy el sermón es corto.»',
    say:[['parroco','¡HERMANOS! ¡ARREPIÉNTANSE! ¡Y APORTEN PARA LA COLECTA!'],['amelie','¿Colecta de qué?'],['lujan','De los que se levantan, parece.'],['marcos','Resucita zombies. Cuidado con los acólitos.']]},
-  pre:[['nar','Capilla San Expedito, patrono de las causas urgentes. Hoy, todas lo son.'],
-   ['micaela','Hay un generador para las campanas. Si suenan, los infectados del pueblo se juntan acá y dejan libre el camino al norte.'],
-   ['tony','¿Usar campanas de carnada? Me gusta. Es como el timbre de la escuela.'],
-   ['marcos','Cuiden el generador como una torta de cumpleaños.']],
+  pre:[['micaela','Hay un generador para las campanas. Si suenan, los infectados del pueblo se juntan acá y dejan libre el camino al norte.'],['marcos','Cuiden el generador como una torta de cumpleaños.'],['amelie','Una capilla con campanas y un cura enojado. Ya vi esta película.']],
   post:[['maxi','En la sacristía había una nota de mi mamá: «Los chicos de la escuelita lo saben todo».'],
    ['micaela','La escuelita rural. Vamos.']]},
  {n:'La escuelita rural',scn:'cura_4',map:3,off:14,waves:6,picks:5,coins:280,cans:[2,4],canTxt:'útiles y radio',witch:[5],goal:'Junta útiles y radio (oleadas 2 y 4) y aguanta a la Bruja (oleada 5)',
-  pre:[['nar','Escuela N.º 14 «Gral. San Martín». Hoy es un día de clases. Quedó abierta.'],
-   ['lujan','En la dirección debería haber una radio de onda corta. Y útiles para tapar las ventanas.'],
-   ['amelie','¿Útiles? ¿Qué clase de útiles?'],
-   ['marcos','Cinta, madera, lo que sirva. No pidan lapicera.'],
-   ['tony','En esta escuela había una maestra que me hacía firmar permisos. Era la peor.']],
-  post:[['micaela','Radio funcionando... ¡hay una voz!'],
-   ['elena','Aquí Elena, la doctora del pueblo. Si alguien me escucha: estoy en el laboratorio bajo la planta de agua. Estoy bien.'],
-   ['maxi','¡Mamá!'],
-   ['marcos','La planta de agua. Pero antes: el Coronel tiene el único camino.']]},
+  pre:[['tony','En esta escuela había una maestra que me hacía firmar permisos. Era la peor.'],['amelie','Cuidado con las aulas del fondo: si hay algo dormido, que siga dormido.'],['maxi','Mi mamá dijo que acá hay una radio. Tiene que haber alguien del otro lado.']],
+  post:[['micaela','Radio funcionando... ¡hay una voz!'],['maxi','¡Mamá!'],['marcos','La planta de agua. Pero antes: el Coronel tiene el único camino.']]},
  {n:'El retén del Coronel',scn:'cura_5',map:4,off:15,waves:6,picks:6,coins:300,tanks:[3],goal:'Sobrevive y vence al jefe de la oleada 6',
   boss:{w:6,i:2,hpm:2.2,nm:'EL CORONEL BUSTOS',tag:'JEFE · EMBESTIDA',ds:'«Por la patria y por la vacuna.»',
    say:[['coronel','¡ENTREGUEN AL PORTADOR! ¡ES ORDEN SUPERIOR!'],['maxi','¿Qué orden? ¿Quién la firmó?'],['coronel','¡LA QUE ME DIO LA DOCTORA!'],['lujan','Qué doctora, Coronel.'],['marcos','Embestida. Esquiven la línea roja.']]},
-  pre:[['nar','Un camión del Ejército cruzado en la ruta. Detrás, un hombre con binoculares y mucha autoridad.'],
-   ['tony','Ese es el Coronel Bustos. Me hizo guardia tres veces en la Sede. Siempre pedía el café «ya».'],
-   ['marcos','¿Qué quiere?'],
-   ['tony','A Maxi. Y a los infectados. Nada más.']],
+  pre:[['marcos','Es el único paso. Si lo derribamos, nos abre el camino a la planta.'],['amelie','Un coronel con binoculares y un camión. ¿Qué podría salir mal?'],['micaela','Esos tanques rojos explotan. Si lo llevamos hasta ahí, le pega el doble.']],
   post:[['micaela','Tiene un handy. En la frecuencia hay una voz: «Bustos, ¿los tenés?»'],
    ['maxi','Esa voz... es la doctora Ibarra.'],
    ['marcos','No saquemos conclusiones. Hablamos con ella cuando la veamos.']]},
  {n:'El hospital de campaña',scn:'cura_6',map:3,off:15,waves:7,picks:6,coins:320,cans:[2],canTxt:'suministros',tanks:[5],goal:'Junta los suministros (oleada 2) y aguanta al Tanque (oleada 5)',
-  pre:[['nar','Carpas blancas, camillas y olor a desinfectante. El hospital de campaña del Ejército, abandonado a las apuradas.'],
-   ['ibarra','¡Chicos! ¡Por fin! Soy yo, Ibarra. Llegué por otro camino. Necesito que me traigan los suministros del depósito para armar la dosis de mantenimiento de Maxi.'],
-   ['marcos','Dra., cuénteme una cosa del Coronel...'],
-   ['ibarra','Después. Ahora, los suministros. Es por Maxi.'],
-   ['maxi','Está bien. Vamos.']],
-  post:[['ibarra','Perfecto. Un chequeo rápido, Maxi. Un pinchacito y listo.'],
-   ['maxi','Auch.'],
-   ['lujan','¿Para qué es el pinchazo?'],
-   ['ibarra','Control de rutina. Ahora, a la planta de agua. Yo los espero acá.'],
-   ['amelie','Qué cómoda que se queda.']]},
+  pre:[['ibarra','Los suministros están repartidos en las carpas. Con eso armo la dosis de mantenimiento de Maxi.'],['maxi','Está bien. Vamos.'],['amelie','Qué raro que alguien tan tranquila haya armado todo esto.']],
+  post:[['ibarra','Perfecto. Un chequeo rápido, Maxi. Un pinchacito y listo.'],['ibarra','Es un control de rutina. Ahora, a la planta de agua. Yo los espero acá.'],['amelie','Qué cómoda que se queda.']]},
  {n:'La planta de agua',scn:'cura_7',map:1,off:16,waves:7,picks:7,coins:340,gen:[3],tanks:[2],witch:[5],goal:'Protege el generador (oleada 3) y vence al jefe de la oleada 7',
   boss:{w:7,i:1,hpm:2.5,nm:'LA INSPECTORA',tag:'JEFE · REINA ÁCIDA',ds:'«Esta planta no cumple con ninguna norma. Ustedes tampoco.»',
    say:[['inspectora','¡HABILITACIÓN! ¡LIBRETA SANITARIA! ¡CLAUSURADOS!'],['amelie','Qué mujer rigurosa.'],['lujan','Y escupe ácido. Cuidado con los charcos.']]},
-  pre:[['nar','Planta potabilizadora de Villa Esperanza. «Agua segura» dice el cartel. No es verdad.'],
-   ['micaela','El laboratorio de Elena está bajo la planta. El generador tiene que aguantar para abrir la compuerta.'],
-   ['tony','Chicos, alguien me dijo que la inspectora de la planta no deja pasar a nadie sin papeles.'],
-   ['marcos','Cuiden esa máquina.']],
+  pre:[['micaela','Cuando la compuerta se abra, bajamos todos juntos. El generador no puede caer ni un segundo.'],['tony','La inspectora no deja pasar a nadie sin papeles. Yo tengo la libreta... vencida en 2019.'],['marcos','Cuiden esa máquina.']],
   post:[['micaela','La compuerta se abre. Hay una escalera hacia abajo.'],
    ['maxi','Acá es. Mi mamá.'],
    ['marcos','Con cuidado. Algo me dice que no estamos solos.']]},
  {n:'El laboratorio de Elena',scn:'cura_8',scnEnd:'cura_end',map:6,off:17,waves:8,picks:8,coins:400,tanks:[3],witch:[5],horde:[7],goal:'Resiste y vence al jefe final de la oleada 8',
   boss:{w:8,i:10,hpm:3,nm:'EL PACIENTE CERO',tag:'JEFE FINAL · ESPORAS',ds:'«Fui el primero. Y todavía tengo hambre.»',
    say:[['paciente','...DOCTORA... TENGO... FRÍO...'],['elena','Era mi paciente. Don Aníbal. El primero. Lo guardé acá para estudiarlo.'],['tony','Don Aníbal era el casero del barrio. Siempre pedía el alquiler a las seis de la mañana.'],['marcos','Titán. Pisotones. Esquiven la sombra.']]},
-  pre:[['nar','Subsuelo de la planta. Tubos, monitores y un silencio demasiado largo.'],
-   ['elena','¿Maxi? ¿Mi Maxi?'],
-   ['maxi','¡Mamá!'],
-   ['elena','Estás enorme. ¿Comés bien?'],
-   ['maxi','Mamá, hay zombies.'],
-   ['elena','Ya sé. Hay uno acá abajo. No dejen que salga.']],
-  post:[['nar','Don Aníbal cae. Elena tiene la fórmula incompleta en la mano. Faltan dos cosas: la sangre de Maxi y un último reactivo.'],
-   ['ibarra','Gracias, chicos. Muy conmovedor.'],
-   ['elena','¿Ibarra? ¿Qué hiciste?'],
-   ['ibarra','La muestra de Maxi ya está en camino. El resto lo vendo yo. Hasta pronto.'],
-   ['maxi','¡Me sacó sangre! ¡Yo sabía!'],
-   ['lujan','Todos sabíamos. Nadie dijo nada.'],
-   ['elena','Estoy infectada, hijo. Tengo veinticuatro horas. La cura es posible. Pero hay que alcanzarla antes de que la venda.'],
-   ['marcos','Entonces la cacería empieza ahora.'],
-   ['nar','FIN DE «LA CURA». CONTINUARÁ EN «EL FINAL».']]}
+  pre:[['elena','Ya sé. Hay uno acá abajo. No dejen que salga.'],['marcos','Elena, detrás nuestro. Y no te esfuerces.'],['lujan','Tengo suero en la mochila. Cualquier cosa, me avisás.']],
+  post:[['marcos','Despejado. Elena, ¿podés caminar?'],['elena','Puedo. Pero no me pidan correr.'],['lujan','Yo te llevo del brazo.']]}
 ]});
 CAMPS.push({id:'final',nm:'EL FINAL',sub:'Mirasol · Cuenta regresiva',levels:[
  {n:'Hora 24 · El éxodo',scn:'fin_1',map:0,off:18,waves:5,picks:5,coins:420,goal:'Sobrevive 5 oleadas',
-  pre:[['nar','HORA 24. Villa Esperanza, amanecer. La camioneta del pueblo, el tanque a la mitad y una mujer sentada atrás con una manta, temblando aunque hace calor.'],
-   ['marcos','Mirasol está a 60 kilómetros. Ibarra se llevó la muestra por esa ruta.'],
-   ['elena','Chicos, no tienen que... estoy bien. Es solo cansancio.'],
-   ['maxi','Mamá, tenés fiebre.'],
-   ['elena','Fiebre no. Un poquito de calor.'],
-   ['amelie','Tiene 39 y medio, Maxi. Lo dice el termómetro del botiquín.'],
-   ['tony','Yo manejo. Veintidós años de servicio, nunca choqué. Bueno, nunca choqué algo que no estuviera estacionado.'],
-   ['lujan','Vamos. Cada hora cuenta.']],
+  pre:[['marcos','Mirasol está a 60 kilómetros. Ibarra se llevó la muestra por esa ruta.'],['elena','Chicos, no tienen que... estoy bien. Es solo cansancio.'],['amelie','Tiene 39 y medio, Maxi. Lo dice el termómetro del botiquín.'],['lujan','Vamos. Cada hora cuenta.']],
   post:[['micaela','Ruta despejada hasta el próximo cruce.'],
    ['elena','¿Vieron? Les dije que estaba bien.'],
    ['maxi','Mamá, estás sangrando por la nariz.'],
    ['elena','...Qué raro. Pásenme un pañuelo.'],
    ['nar','Veintitrés horas. La camioneta arranca.']]},
  {n:'Hora 20 · El peaje',scn:'fin_2',map:4,off:18,waves:6,picks:5,coins:440,cans:[2,4],canTxt:'combustible',horde:[5],goal:'Junta combustible (oleadas 2 y 4)',
-  pre:[['nar','HORA 20. Peaje de Ruta 9. La barrera está levantada. El cobrador, también.'],
-   ['tony','Con la última carga no llegamos a Mirasol. Hay que juntar nafta de los autos varados.'],
-   ['marcos','Y rápido. Los rastros del convoy de Ibarra dan vuelta por acá.'],
-   ['amelie','¿Cómo sabés que es de Ibarra?'],
-   ['marcos','Tres camionetas negras, mismas huellas. Y un frasquito de pastillas tirado. Miren la etiqueta.'],
-   ['micaela','«Dra. Ibarra – no suspender».'],
-   ['lujan','¿Qué toma una científica que no puede dejar de tomar?']],
+  pre:[['tony','Con la última carga no llegamos a Mirasol. Hay que juntar nafta de los autos varados.'],['marcos','Y rápido. Los rastros del convoy de Ibarra dan vuelta por acá.'],['amelie','¿Cómo sabés que es de Ibarra?'],['marcos','Tres camionetas negras, mismas huellas. Y un frasquito de pastillas tirado. Miren la etiqueta.'],['lujan','¿Qué toma una científica que no puede dejar de tomar?']],
   post:[['ibarra','Chicos. Sé que me escuchan. Les cuento algo de la «oferta»: tengo compradores. Muchos. Cada hora que pasa, sube el precio. (tos)'],
    ['maxi','Se escucha mal, Dra. ¿Está enferma?'],
    ['ibarra','Es la señal. Hasta luego.'],
@@ -939,53 +829,25 @@ CAMPS.push({id:'final',nm:'EL FINAL',sub:'Mirasol · Cuenta regresiva',levels:[
  {n:'Hora 17 · El cementerio',scn:'fin_3',map:5,off:19,waves:6,picks:6,coins:460,gen:[3],goal:'Protege el generador del portón (oleada 3) y vence al jefe de la oleada 6',
   boss:{w:6,i:4,hpm:1.6,nm:'EL MEGA ESQUELETO',tag:'JEFE · SE LEVANTA',ds:'«Lo que quedó cuando se fueron todos.»',
    say:[['esqueleto','...HUESOS... HUESOS...'],['lujan','Es un esqueleto. Pero enorme.'],['amelie','Tiene un esqueleto más chico atado a la espalda.'],['marcos','Se levanta cuando lo derrotan una vez. Tiene que caer dos veces.']]},
-  pre:[['nar','HORA 17. Cementerio de Mirasol. Es el atajo a la ruta norte. El portón principal está trabado y la reja eléctrica no tiene corriente.'],
-   ['micaela','El generador del portón está en la capilla. Si lo arranco, se abre y pasamos. Necesito cinco minutos de aguante.'],
-   ['tony','Ahí adentro hay gente descansando. Con respeto.'],
-   ['amelie','Tony, ahí adentro hay gente levantándose.'],
-   ['marcos','Cuiden el generador.'],
-   ['radio','Ofrecen cincuenta millones por la fórmula. Cincuenta y cinco... ¿alguien da más? (la subasta ya empezó)']],
+  pre:[['micaela','El generador del portón está en la capilla. Si lo arranco, se abre y pasamos. Necesito cinco minutos de aguante.'],['tony','Ahí adentro hay gente descansando. Con respeto.'],['marcos','Cuiden el generador.'],['radio','Ofrecen cincuenta millones por la fórmula. Cincuenta y cinco... ¿alguien da más? (la subasta ya empezó)']],
   post:[['micaela','Portón abierto.'],
    ['elena','Qué lindo cementerio. Siempre me gustó la paz.'],
    ['maxi','Mamá, no hables así.'],
    ['elena','Perdón, hijo. Es el calor.']]},
  {n:'Hora 14 · El hospital central',scn:'fin_4',map:3,off:19,waves:6,picks:6,coins:480,cans:[2],canTxt:'suministros',tanks:[4],goal:'Junta suministros (oleada 2) y aguanta al Tanque (oleada 4)',
-  pre:[['nar','HORA 14. Hospital Central de Mirasol. Ibarra pasó por acá. Las puertas del laboratorio del tercer piso están abiertas.'],
-   ['lujan','Elena necesita antifebriles y suero. Los suministros están en la farmacia.'],
-   ['elena','Yo puedo esperar en la camioneta.'],
-   ['maxi','No te dejo sola ni cinco segundos.'],
-   ['amelie','Ibarra estuvo trabajando acá. Hay notas en las mesas.']],
-  post:[['amelie','Escuchen esto. «Día 41: la dosis temprana funciona, pero se agota. Cada semana, más corta.» Es la letra de Ibarra. Tiembla.'],
-   ['micaela','«Sin la muestra de Maxi no llego a terminar.»'],
-   ['marcos','Ibarra está infectada.'],
-   ['maxi','¿Por eso nos necesita?'],
-   ['elena','No. Nos necesita a los dos. Estoy segura.'],
-   ['lujan','Entonces la subasta es mentira.'],
-   ['marcos','Es una carnada. Y nosotros estamos yendo derecho.']]},
+  pre:[['lujan','Elena necesita antifebriles y suero. Los suministros están en la farmacia.'],['elena','Yo puedo esperar en la camioneta.'],['amelie','Ibarra estuvo trabajando acá. Hay notas en las mesas.']],
+  post:[['micaela','«Sin la muestra de Maxi no llego a terminar.»'],['maxi','¿Por eso nos necesita?'],['elena','No. Nos necesita a los dos. Estoy segura.'],['lujan','Entonces la subasta es mentira.'],['marcos','Es una carnada. Y nosotros estamos yendo derecho.']]},
  {n:'Hora 11 · La planta de Neurotex',scn:'fin_5',map:1,off:20,waves:7,picks:7,coins:500,gen:[3],tanks:[2],goal:'Protege el generador (oleada 3) y vence al jefe de la oleada 7',
   boss:{w:7,i:5,hpm:1.9,nm:'EL AMALGAMA',tag:'JEFE · ABSORBE',ds:'«Lo que Neurotex no pudo terminar.»',
    say:[['amalgama','...MÁS... MÁS... MÁS...'],['amelie','Tiene brazos de por lo menos cuatro zombis distintos.'],['lujan','Y un ojo gigante en el hombro.'],['marcos','Absorbe a los caídos y crece. Maten rápido a los chicos y apunten al ojo.']]},
-  pre:[['nar','HORA 11. Planta de Neurotex, sector experimental. El último reactivo de la fórmula se guarda en la cámara fría, al fondo.'],
-   ['micaela','La cámara fría necesita energía. Hay que cuidar el generador.'],
-   ['tony','En esta planta nunca me dejaron pasar al fondo. Decían «es peligroso». Yo pensaba que era por el pasillo mojado.'],
-   ['marcos','Cuando algo dice «sector experimental», siempre es peor.'],
-   ['ibarra','...no entren al fondo. (tos) Se los digo como... como alguien que se arrepiente.']],
+  pre:[['micaela','La cámara fría necesita energía. Hay que cuidar el generador.'],['marcos','Cuando algo dice «sector experimental», siempre es peor.'],['ibarra','...no entren al fondo. (tos) Se los digo como... como alguien que se arrepiente.']],
   post:[['micaela','Reactivo. Intacto.'],
    ['maxi','Falta solo mi sangre y la de mamá. Y la dosis de Ibarra.'],
    ['marcos','Revisen esto. Un frasco vacío. Etiqueta: «Dosis temprana – I».'],
    ['tony','Ahora entiendo todo. Ibarra no quiere venderla. Quiere tomarla.'],
    ['elena','La nuestra se acaba. La de ella, más.']]},
  {n:'Hora 8 · Las cloacas',scn:'fin_6',map:6,off:21,waves:7,picks:7,coins:520,horde:[6],witch:[4],goal:'Resiste 7 oleadas (horda en la oleada 6)',
-  pre:[['nar','HORA 8. Las cloacas de Mirasol. El único camino al aeropuerto: la ciudad arriba está tomada por la horda.'],
-   ['tony','Huele como mi primer departamento.'],
-   ['marcos','¡Alto! ¿Quién anda ahí?'],
-   ['bustos','Soy yo. El Coronel Bustos. Sin armas, sin rango. Vengo en son de paz.'],
-   ['lujan','¿Y los soldados?'],
-   ['bustos','Se fueron. Todos. Yo me quedé... para pedirles perdón. Seguí órdenes de una mujer que me mintió.'],
-   ['maxi','¿Ibarra?'],
-   ['bustos','La pista del aeropuerto. Tiene un avión listo. Despega al amanecer.'],
-   ['marcos','¿Y por qué nos ayudás?'],
-   ['bustos','Porque mi hija está en esa ciudad. Y quiero que alguien le llegue con la cura.']],
+  pre:[['lujan','¿Y los soldados, Coronel?'],['bustos','Se fueron. Todos. Yo me quedé para pedirles perdón. Seguí órdenes de una mujer que me mintió.'],['maxi','¿Ibarra?'],['bustos','La pista del aeropuerto. Tiene un avión listo. Despega al amanecer.'],['marcos','Entonces no hay tiempo. Adelante.']],
   post:[['bustos','Sigan por ese túnel. Yo los cubro.'],
    ['elena','Gracias, Coronel.'],
    ['bustos','No me agradezca. Todavía me debo mucho.'],
@@ -995,12 +857,7 @@ CAMPS.push({id:'final',nm:'EL FINAL',sub:'Mirasol · Cuenta regresiva',levels:[
  {n:'Hora 4 · El zoológico',scn:'fin_7',map:2,off:22,waves:7,picks:8,coins:540,tanks:[3],goal:'Sobrevive y vence al jefe de la oleada 7',
   boss:{w:7,i:6,hpm:2,nm:'TEDDY',tag:'JEFE · EMBISTE',ds:'«Fue el oso del zoológico. Ahora es otra cosa.»',
    say:[['oso','¡GRRRAAAAAAH!'],['tony','Teddy... ¿qué te hicieron?'],['marcos','Embiste y golpea en área. Mantengan la distancia.']]},
-  pre:[['nar','HORA 4. Zoológico de Mirasol. El camino más corto al aeropuerto pasa por acá. Las jaulas están abiertas. Las criaturas, también.'],
-   ['amelie','Esto es peor que mi último cumpleaños infantil.'],
-   ['tony','Ahí había un oso. Se llamaba Teddy. Les daba maní a los nenes.'],
-   ['marcos','No creo que Teddy siga dando maní.'],
-   ['elena','Chicos... me cuesta respirar.'],
-   ['lujan','Aguantá, Elena. Falta poco.']],
+  pre:[['amelie','Esto es peor que mi último cumpleaños infantil.'],['marcos','No creo que Teddy siga dando maní.'],['lujan','Aguantá, Elena. Falta poco.']],
   post:[['tony','Lo siento, Teddy.'],
    ['lujan','Descansa en paz, amigo.'],
    ['elena','Maxi... ¿estamos cerca?'],
@@ -1008,16 +865,7 @@ CAMPS.push({id:'final',nm:'EL FINAL',sub:'Mirasol · Cuenta regresiva',levels:[
    ['marcos','El aeropuerto está al otro lado de la reja. Es ahora o nunca.']]},
  {n:'Hora 0 · La pista',scn:'fin_8',map:0,off:23,waves:8,picks:8,coins:600,tanks:[3],witch:[5],horde:[7],goal:'Resiste y vence a la Dra. Ibarra (2 barras de vida)',choice:1,
   boss:{w:8,i:7,hpm:1.4,nm:'LA DRA. IBARRA',tag:'JEFA FINAL',ds:'«Yo ya hice la elección que ustedes no quieren hacer.»',say:[['ibarra','Los esperaba. Empecemos.']]},
-  pre:[['nar','HORA 0. Aeropuerto de Mirasol, amanecer. Un avión sobre la pista. Al pie de la escalera, una mujer con guardapolvo blanco, guantes y bufanda. Sola.'],
-   ['ibarra','Llegaron. Me alegra. Eran lo único que me faltaba.'],
-   ['marcos','Dra., se acabó.'],
-   ['ibarra','No hay compradores, Marcos. Nunca los hubo. Necesitaba una excusa para que Maxi llegara hasta acá.'],
-   ['maxi','¿Para qué?'],
-   ['ibarra','Para terminar lo que Elena no terminó. Una dosis, una sola. Mía.'],
-   ['elena','Ibarra... éramos amigas.'],
-   ['ibarra','Éramos. Hasta que me di cuenta de algo. Hay dos opciones: salvarte vos... o salvarme yo.'],
-   ['amelie','¿Y la gente?'],
-   ['ibarra','La gente se muere todos los días, Amelie. Yo ya hice la elección que ustedes no quieren hacer. Ahora la voy a hacer yo.']],
+  pre:[['ibarra','Llegaron. Me alegra. Eran lo único que me faltaba.'],['marcos','Dra., se acabó.'],['ibarra','Necesitaba una excusa para que Maxi llegara hasta acá.'],['maxi','¿Para qué?'],['ibarra','Para terminar lo que Elena no terminó. Una dosis, una sola. Mía.'],['elena','Ibarra... éramos amigas.'],['ibarra','Éramos. Hasta que me di cuenta de algo. Hay dos opciones: salvarte vos... o salvarme yo.'],['amelie','¿Y la gente?'],['ibarra','La gente se muere todos los días, Amelie. Esta vez la elección la hago yo.']],
   post:[['nar','Ibarra cae por última vez. De entre sus restos rueda un frasco. La última dosis.'],
    ['elena','Maxi... es tuya. Lo que elijas, está bien.'],
    ['marcos','Una sola dosis. Una sola decisión.']]}
@@ -1054,15 +902,15 @@ function campWin(){const lv=CAMP.lv,li=CAMP.li,k=P.reduce((q,o)=>q+o.kills,0),d=
  startDlg(lv.post,()=>{const go2=()=>{state='cres';CR.at=performance.now();tlRun('campaña',{n:CAMPS[CR.ci].levels[CR.li].n,k:CR.k,e:CR.st,r:'victoria'})};
   if(lv.choice){startChoice(ch=>{SAVE.final=ch;CR.msg=[];
     if(ch=='A'){if(!SAVE.unl.elena){SAVE.unl.elena=1;CR.un.push('Elena')}}else{if(!SAVE.aurora){SAVE.aurora=1;SAVE.def.wl.aurora=1;CR.msg.push('¡Desbloqueaste el Cañón Aurora! (cartas de arma y arma de Defensa)')}}
-    saveSv();const key=ch=='A'?'fin_endA':'fin_endB';SAVE.scn=SAVE.scn||{};delete SAVE.scn[key];startScene(key,go2)})}
+    saveSv();const key=ch=='A'?'fin_endA':'fin_endB';SAVE.scn=SAVE.scn||{};delete SAVE.scn[key];delete SCNSS[key];startScene(key,go2)})}
   else if(lv.scnEnd)startScene(lv.scnEnd,go2);else go2()})}
 /* ===== ESCENAS TIPO CÓMIC ===== */
-let SCN=null,SCW=0,SCH=0;
+let SCN=null,SCW=0,SCH=0,SCNSS={};
 const SLAY={q4:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]],c4:[[0,0,.6,.5],[.6,0,.4,.5],[0,.5,.4,.5],[.4,.5,.6,.5]],a3:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,1,.5]],b3:[[0,0,1,.5],[0,.5,.5,.5],[.5,.5,.5,.5]],w1:[[0,0,1,1]]};
 function sceneRects(k){const m=20,g=12,X=m,Y=50,AW=W-2*m,AH=H-Y-48;return SLAY[k].map(r=>{const l=r[0]>0?g/2:0,rr=r[0]+r[2]<.999?g/2:0,t=r[1]>0?g/2:0,b=r[1]+r[3]<.999?g/2:0;
  return{x:X+r[0]*AW+l,y:Y+r[1]*AH+t,w:r[2]*AW-l-rr,h:r[3]*AH-t-b}})}
-function startScene(key,next){const s=SCENES[key];SAVE.scn=SAVE.scn||{};if(!s||SAVE.scn[key]){next();return}
- SCN={key,s,pi:0,n:0,t:0,c:0,next};state='scene'}
+function startScene(key,next){const s=SCENES[key];SAVE.scn=SAVE.scn||{};const now=Date.now();if(!s||(SAVE.scn[key]&&CFG.scnOnce)||(SCNSS[key]&&now-SCNSS[key]<180000)){next();return}
+ SCNSS[key]=now;SCN={key,s,pi:0,n:0,t:0,c:0,next};state='scene'}
 function sceneTotal(pn){let n=(pn.cap||'').length;for(const b of pn.bub||[])n+=b[1].length;return n}
 function sceneDone(){const S=SCN,pn=S.s.pages[S.pi].panels[S.n];return S.c>=sceneTotal(pn)&&S.t>.3}
 function sceneUpdate(dt){if(!SCN)return;SCN.t+=dt;if(SCN.t>.3)SCN.c+=dt*62}
@@ -1821,7 +1669,7 @@ function shoot(p){
  const cnt=w.n+(p.multi-1)*(p.weapon=='shotgun'?2:1)+(sp2&&p.weapon=='shotgun'?3:0),base=Math.atan2(dy,dx);
  for(let n=0;n<cnt;n++){
   const o2=p.weapon=='shotgun'?0:n-(cnt-1)/2,a=base+(Math.random()-.5)*w.sp*(p.multi>1&&p.weapon!='shotgun'?.55:1)+o2*.025,lx=-Math.sin(base)*o2*9,ly=Math.cos(base)*o2*9;
-  B.push({x:p.x+p.fx*14+lx,y:p.y+p.fy*14+ly,vx:Math.cos(a)*w.v,vy:Math.sin(a)*w.v,life:w.life*(p.rM||1),dmg:w.dmg*p.dmgM*(w.boom?(p.exp||1):1)*(sp2&&p.weapon=='flame'?1.8:1)*(Math.random()<(p.crit||0)?2:1),p,rk:p.weapon=='rocket',pl:w.boom?0:p.pierce+(w.pl||0)+(sp2&&p.weapon=='mini'?2:0),hit:[],boom:(sp2&&p.weapon=='sniper')?55:w.boom,fire:(sp2&&(p.weapon=='shotgun'||p.weapon=='smg'))||p.weapon=='flame'||!!p.incend,cl:sp2&&p.weapon=='rocket',au:p.weapon=='aurora',fl:p.weapon=='flame',ice:p.weapon=='ice'?(sp2?3:1.8):(p.chill?1.2:0)})}}
+  B.push({x:p.x+p.fx*14+lx,y:p.y+p.fy*14+ly,vx:Math.cos(a)*w.v,vy:Math.sin(a)*w.v,life:w.life*(p.rM||1),l0:w.life*(p.rM||1),dmg:w.dmg*p.dmgM*(w.boom?(p.exp||1):1)*(sp2&&p.weapon=='flame'?1.8:1)*(Math.random()<(p.crit||0)?2:1),p,rk:p.weapon=='rocket',pl:w.boom?0:p.pierce+(w.pl||0)+(sp2&&p.weapon=='mini'?2:0),hit:[],boom:(sp2&&p.weapon=='sniper')?55:w.boom,fire:(sp2&&(p.weapon=='shotgun'||p.weapon=='smg'))||p.weapon=='flame'||!!p.incend,cl:sp2&&p.weapon=='rocket',au:p.weapon=='aurora',fl:p.weapon=='flame',ice:p.weapon=='ice'?(sp2?3:1.8):(p.chill?1.2:0)})}}
 function meleeHit(p,w){const R=w.R*(p.reach||1),a=Math.atan2(p.fy,p.fx),half=w.arc/2;p.sw=.18;
  SLASH.push({x:p.x,y:p.y,a:Math.atan2(p.fy*KY,p.fx),t:.2,T:.2,R:R,half:half,c:w.c});if(w.cd>.1)sfx('slash');addShake(w.shk||1);
  for(const z of Z){if(z.t=='w'&&!z.rage)continue;const dx=z.x-p.x,dy=z.y-p.y,d=Math.hypot(dx,dy);if(d>R+z.r)continue;let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>half&&d>R*.3+z.r)continue;
@@ -1950,7 +1798,7 @@ function boom(b){sfx('boom');if(b.boom>=80)buzz(25);addShake(Math.min(12,b.boom/
  for(const br of BAR)if(!br.d&&!br.pend&&Math.hypot(br.x-b.x,br.y-b.y)<b.boom+14){br.pend=1;TM.push({t:.15,f:()=>{if(!br.d)barBoom(br,b.p)}})}
  if(b.cl)for(let i=0;i<6;i++){const a=Math.random()*6.28,r=40+Math.random()*60,ox=b.x+Math.cos(a)*r,oy=b.y+Math.sin(a)*r;TM.push({t:.12*(i+1),f:()=>boom({x:ox,y:oy,boom:48,dmg:b.dmg*.55,p:b.p})})}}
 function update(dt){
- if(coins>cPrev)earned+=coins-cPrev;cPrev=coins;time+=dt;for(const f of FX)f.t-=dt;FX=FX.filter(f=>f.t>0);if(banner)banner.t-=dt;
+ if(coins>cPrev)earned+=coins-cPrev;cPrev=coins;time+=dt;lvlGap-=dt;lvlRun+=dt;for(const f of FX)f.t-=dt;FX=FX.filter(f=>f.t>0);if(banner)banner.t-=dt;
  for(const m of TM)m.t-=dt;for(const m of TM.slice())if(m.t<=0)m.f();TM=TM.filter(m=>m.t>0);
  for(const q of PINGS)q.t-=dt;PINGS=PINGS.filter(q=>q.t>0);BAR=BAR.filter(b=>!b.d);for(const s of SLASH)s.t-=dt;SLASH=SLASH.filter(s=>s.t>0);
  if(CFG.tut&&wave<=2){tutT+=dt;
@@ -2053,7 +1901,7 @@ function update(dt){
   const r=Math.random();
   if((z.t=='t'||z.boss||z.elite||r<.1)&&!DM.nomed)I.push({x:z.x,y:z.y,t:'med'});else if(r<.3)I.push({x:z.x,y:z.y,t:'ammo'})}
  Z=Z.filter(z=>z.hp>0);
- if(xp>=xpNext&&alive().length){xp-=xpNext;level++;retEv('lvl',1);xpNext=xpFor(level);cardKind='lvl';offer();return}
+ if(xp>=xpNext&&alive().length&&(lvlGap<=0||lvlRun<6)){xp-=xpNext;level++;retEv('lvl',1);xpNext=xpFor(level);cardKind='lvl';lvlGap=Math.max(12,34-level*3);offer();return}
  for(const p of alive())if(p.magnet)for(const it of I){const d=Math.hypot(p.x-it.x,p.y-it.y);if(d<p.magnet&&d>1){it.x+=(p.x-it.x)/d*220*dt;it.y+=(p.y-it.y)/d*220*dt}}
  for(const it of I)for(const p of alive())if(!it.done&&Math.hypot(it.x-p.x,it.y-p.y)<22){
   if(it.t=='med'&&p.hp<p.maxhp){p.hp=Math.min(p.maxhp,p.hp+40);it.done=1;for(const o of alive())if(o!==p&&o.hp<o.maxhp)o.hp=Math.min(o.maxhp,o.hp+15)}
@@ -2190,6 +2038,10 @@ function drawTallDecor(d){
  else{const s=d.s;ctx.fillStyle='#2f6b34';ctx.beginPath();ctx.arc(-9*s,-9*s,11*s,0,7);ctx.fill();ctx.beginPath();ctx.arc(8*s,-10*s,12*s,0,7);ctx.fill();ctx.beginPath();ctx.arc(0,-16*s,12*s,0,7);ctx.fill();
   ctx.fillStyle='rgba(120,200,110,.25)';ctx.beginPath();ctx.arc(-3*s,-19*s,6*s,0,7);ctx.fill()}
  ctx.restore()}
+function drawFlameB(x,y,b){const k=1-Math.max(0,b.life)/(b.l0||.34),r=6+k*15,R=Math.random;ctx.save();
+ ctx.globalAlpha=.5*(1-k*.55);ctx.fillStyle='rgb(255,'+(70+k*40|0)+',20)';ctx.beginPath();ctx.arc(x+(R()-.5)*4,y+(R()-.5)*4-k*6,r,0,7);ctx.fill();
+ ctx.globalAlpha=.75*(1-k*.6);ctx.fillStyle='rgb(255,'+(150+R()*60|0)+',40)';ctx.beginPath();ctx.arc(x,y-k*4,r*.62,0,7);ctx.fill();
+ ctx.globalAlpha=.9*(1-k);ctx.fillStyle='rgb(255,240,170)';ctx.beginPath();ctx.arc(x,y,r*.28,0,7);ctx.fill();ctx.restore()}
 function drawLights(){
  if(!lightsOn)return;
  const m=MAPS[mapIdx];if(!m.dark)return;
@@ -2970,7 +2822,7 @@ function skinOver(k,T,nm){if(k.fl||!nm)return;const{bob,tt}=k,z=k.z,hy0=T=='q'?-
 function ibarraTf(z){z.tf=1;z.mh=z.mh2||z.mh*1.6;z.hp=z.mh;z.dead=0;z.burn=0;z.slw=0;z.stun2=0;z.ph2=0;z.r+=12;z.wr=(z.wr||15)+8;z.sp*=1.5;z.dmg*=1.4;z.cd=2;z.sm=2;z.slt=3;z.fl2=2;
  for(let i=Z.length-1;i>=0;i--)if(Z[i]!==z&&!Z[i].boss)Z.splice(i,1);ACID.length=0;TRP.length=0;TM.length=0;
  for(const p of P){if(p.down){p.down=false;p.pinned=null}p.hp=Math.min(p.maxhp,Math.max(p.hp,0)+p.maxhp*.5);p.imm=3}
- SAVE.scn=SAVE.scn||{};delete SAVE.scn.fin_tf;startScene('fin_tf',()=>{state='play';banner={t:3.5,txt:'¡LA DRA. IBARRA SE HA TRANSFORMADO!'}})}
+ SAVE.scn=SAVE.scn||{};delete SAVE.scn.fin_tf;delete SCNSS.fin_tf;startScene('fin_tf',()=>{state='play';banner={t:3.5,txt:'¡LA DRA. IBARRA SE HA TRANSFORMADO!'}})}
 /* ===== ELECCIÓN FINAL ===== */
 let CH=null;
 function startChoice(cb){CH={cb,at:performance.now()};state='choice'}
@@ -3614,7 +3466,7 @@ function draw0(){
  for(const o of P){const x=o.x-cam.x,y=(o.y-cam.y)*KY-66;ctx.textAlign='center';ctx.font='bold 11px system-ui';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(o.name,x,y);ctx.fillStyle=o.color;ctx.fillText(o.name,x,y)}
  for(const q of PART){const x=q.x-cam.x,y=(q.y-cam.y)*KY-q.h;ctx.globalAlpha=Math.min(1,q.t*2.5);ctx.fillStyle=q.c;ctx.fillRect(x-q.r,y-q.r,q.r*2,q.r*2)}ctx.globalAlpha=1;
  for(const d of DN){const v=Math.round(d.v);if(v<1)continue;const x=d.x-cam.x,y=(d.y-cam.y)*KY-42-(.7-d.t)*45,big=v>=60;ctx.globalAlpha=Math.min(1,d.t*3);ctx.font='bold '+(big?20:13)+'px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(''+v,x,y);ctx.fillStyle=big?'#ffd54f':d.c;ctx.fillText(''+v,x,y)}ctx.globalAlpha=1;
- for(const b of B){const x=b.x-cam.x,y=(b.y-cam.y)*KY-26;if(b.fl){ctx.fillStyle='rgba(255,'+(120+Math.random()*80|0)+',40,.65)';ctx.beginPath();ctx.arc(x,y,5+Math.random()*4,0,7);ctx.fill();continue}if(b.rk){drawMissile(x,y,b);continue}ctx.strokeStyle=b.au?'#7ff0ff':b.cl?'#d36bff':b.ice?'#8be3ff':b.fire?'#ff7043':b.boom?'#ff9800':'#fff59d';ctx.lineWidth=b.au?4:b.boom?5:2.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-b.vx*(b.au?.045:.02),y-b.vy*(b.au?.045:.02)*KY);ctx.stroke();ctx.globalAlpha=.3;ctx.lineWidth=b.au?14:b.boom?11:7;ctx.stroke();ctx.globalAlpha=1}
+ for(const b of B){const x=b.x-cam.x,y=(b.y-cam.y)*KY-26;if(b.fl){drawFlameB(x,y,b);continue}if(b.rk){drawMissile(x,y,b);continue}ctx.strokeStyle=b.au?'#7ff0ff':b.cl?'#d36bff':b.ice?'#8be3ff':b.fire?'#ff7043':b.boom?'#ff9800':'#fff59d';ctx.lineWidth=b.au?4:b.boom?5:2.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-b.vx*(b.au?.045:.02),y-b.vy*(b.au?.045:.02)*KY);ctx.stroke();ctx.globalAlpha=.3;ctx.lineWidth=b.au?14:b.boom?11:7;ctx.stroke();ctx.globalAlpha=1}
  for(const p of P)if(p.down){const x=p.x-cam.x,y=(p.y-cam.y)*KY;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillText('¡Ayuda!',x,y-24);
   ctx.fillStyle='#4caf50';ctx.fillRect(x-18,y+8,36*Math.min(1,p.rev/Math.min(...alive().map(o=>o.revT))),4)}
  for(const f of FX){const pr=1-f.t/f.T;ctx.strokeStyle='rgba('+(f.c||'120,200,255')+','+(f.t/f.T)+')';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(f.x-cam.x,(f.y-cam.y)*KY,f.R*pr,f.R*pr*KY,0,0,7);ctx.stroke()}
@@ -4306,7 +4158,7 @@ function defFire(p,s){const w=WP[s.k],SG=s.k=='shotgun',R=w.v*w.life*(p.rM||1)*(
  if(p.dw[Math.min(p.act|0,p.dw.length-1)]===s)sfx(s.k);
  const E=s.el,cnt=w.n+(p.multi-1)*(s.k=='shotgun'?2:1)+(E&&s.k=='shotgun'?2:0),lm=(1+.3*(s.lv-1))*defWM(s.k)*(s.k==p.aff?1+p.affV:1)*defEM(s.k)*(s.k=='aurora'?.4:1)*(defAct(p,s)==1?1.7:1)*(E?({shotgun:1.25,sniper:1.4,flame:1.3,ice:1.3})[s.k]||1:1);
  for(let n=0;n<cnt;n++){const o2=s.k=='shotgun'?0:n-(cnt-1)/2,a=a0+(Math.random()-.5)*w.sp*(SG||p.multi>1?.55:1)+o2*.025,lx=-Math.sin(a0)*o2*9,ly=Math.cos(a0)*o2*9;
-  B.push({x:p.x+p.fx*14+lx,y:p.y+p.fy*14+ly,vx:Math.cos(a)*w.v,vy:Math.sin(a)*w.v,life:w.life*(p.rM||1)*(SG?1.6:1),dmg:w.dmg*p.dmgM*lm*(SG?1.3:1)*(w.boom?(p.exp||1):1)*(Math.random()<(p.crit||0)?2:1),p,rk:p.weapon=='rocket',pl:w.boom?0:p.pierce+(w.pl||0)+(SG?1:0)+defWP(s.k)+(E&&s.k=='sniper'?3:0),hit:[],boom:w.boom?w.boom*(E&&s.k=='rocket'?1.4:1):w.boom,eb:E&&s.k=='flame'?6:3,fire:s.k=='flame'||!!p.incend,cl:false,fl:s.k=='flame',ice:s.k=='ice'?1.8*(E?2:1):(p.chill?1.2:0)})}
+  B.push({x:p.x+p.fx*14+lx,y:p.y+p.fy*14+ly,vx:Math.cos(a)*w.v,vy:Math.sin(a)*w.v,life:w.life*(p.rM||1)*(SG?1.6:1),l0:w.life*(p.rM||1)*(SG?1.6:1),dmg:w.dmg*p.dmgM*lm*(SG?1.3:1)*(w.boom?(p.exp||1):1)*(Math.random()<(p.crit||0)?2:1),p,rk:p.weapon=='rocket',pl:w.boom?0:p.pierce+(w.pl||0)+(SG?1:0)+defWP(s.k)+(E&&s.k=='sniper'?3:0),hit:[],boom:w.boom?w.boom*(E&&s.k=='rocket'?1.4:1):w.boom,eb:E&&s.k=='flame'?6:3,fire:s.k=='flame'||!!p.incend,cl:false,fl:s.k=='flame',ice:s.k=='ice'?1.8*(E?2:1):(p.chill?1.2:0)})}
  s.cd=w.cd/p.rateM/(1+.06*(s.lv-1))/defWC(s.k)/(p.boost>0?1.5:1)/(E&&s.k=='smg'?1.3:1)/(E&&s.k=='mini'?1.25:1)/(DEF.fT>0?1.5:1)/(defAct(p,s)<0?.75:1)}
 function defHit(z){const D=DEF,w=SAVE.def.ws||0,c=SAVE.def.core;let d=(z.t=='m'?25:z.dmg)*(D.her?1.25:1)*D.dtm;
  if(w==2)d*=.9;if(w==6)d*=.92;if(c>=10)d*=.95;
@@ -4465,7 +4317,7 @@ function defDraw(){const D=DEF;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;c
  for(const f of FIRE){const x=f.x,y=f.y*KY,fl=.7+.3*Math.sin(time*12);ctx.fillStyle='rgba(255,'+(110+Math.sin(time*9+f.x)*40|0)+',30,'+(.4*fl*Math.min(1,f.t/1.5))+')';ctx.beginPath();ctx.ellipse(x,y,f.r,f.r*KY,0,0,7);ctx.fill();ctx.fillStyle='rgba(255,210,70,.45)';ctx.beginPath();ctx.ellipse(x,y,f.r*.5,f.r*.5*KY,0,0,7);ctx.fill()}
  const L=[];for(const u of TUR)L.push({y:u.y,f:()=>drawTur(u)});for(const z of Z)L.push({y:z.y,f:()=>drawZ(z)});for(const p of P)L.push({y:p.y,f:()=>drawP(p)});L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  for(const q of PART){const x=q.x,y=q.y*KY-q.h;ctx.globalAlpha=Math.min(1,q.t*2.5);ctx.fillStyle=q.c;ctx.fillRect(x-q.r,y-q.r,q.r*2,q.r*2)}ctx.globalAlpha=1;
- for(const b of B){const x=b.x,y=b.y*KY-26;if(b.fl){ctx.fillStyle='rgba(255,'+(120+Math.random()*80|0)+',40,.65)';ctx.beginPath();ctx.arc(x,y,5+Math.random()*4,0,7);ctx.fill();continue}if(b.rk){drawMissile(x,y,b);continue}ctx.strokeStyle=b.ice?'#8be3ff':b.fire?'#ff7043':b.boom?'#ff9800':'#fff59d';ctx.lineWidth=b.boom?5:2.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-b.vx*.02,y-b.vy*.02*KY);ctx.stroke();ctx.globalAlpha=.3;ctx.lineWidth=b.boom?11:7;ctx.stroke();ctx.globalAlpha=1}
+ for(const b of B){const x=b.x,y=b.y*KY-26;if(b.fl){drawFlameB(x,y,b);continue}if(b.rk){drawMissile(x,y,b);continue}ctx.strokeStyle=b.ice?'#8be3ff':b.fire?'#ff7043':b.boom?'#ff9800':'#fff59d';ctx.lineWidth=b.boom?5:2.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-b.vx*.02,y-b.vy*.02*KY);ctx.stroke();ctx.globalAlpha=.3;ctx.lineWidth=b.boom?11:7;ctx.stroke();ctx.globalAlpha=1}
  for(const f of FX){const pr=1-f.t/f.T;ctx.strokeStyle='rgba('+(f.c||'120,200,255')+','+(f.t/f.T)+')';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(f.x,f.y*KY,f.R*pr,f.R*pr*KY,0,0,7);ctx.stroke()}
  for(const d of DN){const v=Math.round(d.v);if(v<1)continue;const y=d.y*KY-42-(.7-d.t)*45,big=v>=60;ctx.globalAlpha=Math.min(1,d.t*3);ctx.font='bold '+(big?20:13)+'px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(''+v,d.x,y);ctx.fillStyle=big?'#ffd54f':d.c;ctx.fillText(''+v,d.x,y)}ctx.globalAlpha=1;
  // HUD

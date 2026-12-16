@@ -492,7 +492,7 @@ function melee(q){
   let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!q.pinned&&Math.abs(da)>1.2)continue;
   dmgZ(z,50*q.dmgM,q);kb(z,dx,dy,90)}
  if(q.pinned){const g=q.pinned;g.pin=null;q.pinned=null;q.imm=2.5;g.stun2=1.4;g.cd=Math.max(g.cd||0,4);dmgZ(g,70*q.dmgM,q);FX.push({x:q.x,y:q.y,R:50,t:.3,T:.3,c:'255,255,255'});banner={t:1.5,txt:'¡Libre!'}}}
-const VER='0.113';
+const VER='0.114';
 const ZN={'%':'Carnicero de ganchos','8':'El Ram','9':'El Trampero','!':'El Dominante','@':'El Espejo','4':'Suicida','5':'El Carnicero','6':'La Cazadora','7':'Licker','1':'El Perseguidor','2':'La Sombra','3':'La Reina de colmena',n:'Infectado',r:'Corredor',t:'Tanque',h:'Cazador',s:'Escupidor',m:'Boomer',w:'Bruja',c:'Carguero',k:'Fumador',a:'Blindado'};
 let lastBy='',RUN=null;
 function zn(z){return z.boss?z.nm:(ZN[z.t]||z.t)}
@@ -3990,8 +3990,8 @@ function pvOpen(cat,it){PV={cat,it};sfx('click')}
 function pvModal(){if(!PV)return;const cat=PV.cat,it=PV.it,s=skS(),pw=Math.min(W-30,580),ph=Math.min(H-16,440),px=(W-pw)/2,py=(H-ph)/2,sh=ph-56-150,sx=px+16,sy=py+54;
  ctx.fillStyle='rgba(0,0,0,.78)';ctx.fillRect(0,0,W,H);dbHit(0,0,W,H,()=>{PV=null});dbHit(px,py,pw,ph,()=>{});
  let rar='',name=it.n||(it.q&&it.q.n),desc=PVD[cat]||'',bon='',lab='',on=true,fn=null,col='#4a2e8a';
- if(cat=='sk'){const k=it.k,hid=it.ch.id,i=SKN.h,own=unlocked(i),eq=skEq(hid),has=k.base||s.own[k.id],act=k.base?!eq:(eq&&eq.id==k.id),prem=!!k.au;name=k.n;rar=k.base?'':k.xm?'Evento':k.fr?'Legendaria':k.au?'Épica':'Rara';desc='Así se ve '+it.ch.name+' con esta skin.';bon=k.base?'Sin bonus':prem?'★ '+(k.b||'Edición Navidad · solo estética'):'Solo estética';
-  if(k.base||has){lab=act?'Equipada ✔':'Equipar';on=!act;fn=()=>skEquip(hid,k.base?0:k.id);col='#2e5a3a'}else if(prem){lab='💠 '+skPrice(k.fr?SKD3:SKD);on=own;fn=()=>skBuy(hid,k,1)}else{lab='🪙 '+SKP;on=own;fn=()=>skBuy(hid,k,0);col='#6a4a1a'}}
+ if(cat=='sk'){const k=it.k,hid=it.ch.id,i=SKN.h,own=unlocked(i),eq=skEq(hid),has=k.base||s.own[k.id],act=k.base?!eq:(eq&&eq.id==k.id),prem=!!k.au;name=k.n;rar=k.base?'':k.xm?'Evento':skT3(k)?'Legendaria':k.au?'Épica':'Rara';desc='Así se ve '+it.ch.name+' con esta skin.';bon=k.base?'Sin bonus':prem?'★ '+(k.b||'Edición Navidad · solo estética'):'Solo estética';
+  if(k.base||has){lab=act?'Equipada ✔':'Equipar';on=!act;fn=()=>skEquip(hid,k.base?0:k.id);col='#2e5a3a'}else if(prem){lab='💠 '+skPrice(skT3(k)?SKD3:SKD);on=own;fn=()=>skBuy(hid,k,1)}else{lab='🪙 '+SKP;on=own;fn=()=>skBuy(hid,k,0);col='#6a4a1a'}}
  else if(cat=='pk'){const q=it.q,have=owns(q.id);rar=q.id=='xmas'?'Edición limitada':q.id=='herop'?'Pack':'Suscripción';desc=it.desc;bon=q.d.replace(/^Pack /,'');if(q.id=='plus')bon='20 💠 por día · pista premium · marco Plus';lab=have?'Ya lo tenés ✔':(q.id=='plus'?(isPlus()?'Renovar · ':'Comprar · ')+'USD 4,99':'Comprar · '+q.p);on=!have;fn=()=>{sfx('click');mnBuy(q.id)};col='#1f3b5c'}
  else{const has=s.cos[it.id],eq=s.cq[cat]==it.id;rar=it.r||'';bon=it.b?(it.bh?'★ ':'')+it.b:'Solo estética';if(it.xm&&!it.r)rar='Evento';
   lab=has?(eq?'Quitar ✔':'Equipar'):it.pl?'Con Pase Plus':(it.coin?'🪙 '+it.p:'💠 '+skPrice(it.p));on=has||!it.pl;fn=()=>dshCos(cat,it);col=has?'#2e5a3a':it.coin?'#6a4a1a':'#4a2e8a'}
@@ -4052,7 +4052,7 @@ const SKINS={
  maxi:[{id:'maxi1',n:'Obrero',c:'#e0a020',h:'#2a1c10'},{id:'maxi2',n:'Magma',c:'#2a2a2a',h:'#ff5a1f',au:'#ff6a2a',b:'+6% de daño',f:p=>{p.dmgM*=1.06}},{id:'maxi3',n:'Demonio Infernal',c:'#7a0f0f',h:'#ff3d00',au:'#ff3d00',bk:'cape',fr:'horns',b:'+10% de daño y +10 de vida',f:p=>{p.dmgM*=1.1;p.maxhp+=10;p.hp=p.maxhp}}],
  tony:[{id:'tony1',n:'Táctico Negro',c:'#2a2f3a',h:'#111111'},{id:'tony2',n:'Comandante',c:'#7a1fb0',h:'#d8d8e8',au:'#c58bff',b:'+5% de velocidad',f:p=>{p.spd*=1.05}},{id:'tony3',n:'Capitán Supremo',c:'#0d1b4a',h:'#c8d6ff',au:'#6fb6ff',bk:'cape',fr:'visor',b:'+7% de velocidad y +20 de vida',f:p=>{p.spd*=1.07;p.maxhp+=20;p.hp=p.maxhp}}],
  elena:[{id:'elena1',n:'Laboratorio Verde',c:'#6fd49a',h:'#4a4d58'},{id:'elena2',n:'Cristal',c:'#9fe8ff',h:'#ffffff',au:'#7cf6ff',b:'+8% de experiencia',f:p=>{SKM.xp*=1.08}},{id:'elena3',n:'Doctora Cósmica',c:'#2a1a5e',h:'#e9d8ff',au:'#c58bff',bk:'wings',fr:'halo',b:'+12% de experiencia y +3% de velocidad',f:p=>{SKM.xp*=1.12;p.spd*=1.03}}],
- jose:[{id:'jose1',n:'Streamer',c:'#b44cff',h:'#ff4fa3'},{id:'jose2',n:'RGB Legendario',c:'#ff3d8b',h:'#7cf6ff',au:'rgb',b:'+10% daño del teclado',f:p=>{p.meleeM=(p.meleeM||1)+.1}},{id:'jose3',n:'Dios del Gaming',c:'#101028',h:'#7cf6ff',au:'rgb',bk:'wings',fr:'headset',b:'+15% de daño del teclado y +8% de monedas',f:p=>{p.meleeM=(p.meleeM||1)+.15;SKM.coin*=1.08}}]};
+ jose:[{id:'jose1',n:'Streamer',c:'#b44cff',h:'#ff4fa3'},{id:'jose2',n:'Comando',c:'#5b6b2e',h:'#17110d',au:'#e53935',fr:'band',t:2,b:'+12% daño del teclado',f:p=>{p.meleeM=(p.meleeM||1)+.12}},{id:'jose3',n:'Armadura Cyber',c:'#8d9aab',h:'#5a6575',au:'#7cf6ff',fr:'helm',b:'+15% de daño del teclado y +8% de monedas',f:p=>{p.meleeM=(p.meleeM||1)+.15;SKM.coin*=1.08}}]};
 function skS(){const k=SAVE.sk=SAVE.sk||{own:{},eq:{}};k.own=k.own||{};k.eq=k.eq||{};k.cos=k.cos||{};k.cq=k.cq||{};if(SAVE.dia==null)SAVE.dia=0;return k}
 function skEq(hid){const k=skS(),id=k.eq[hid];return id&&k.own[id]?(SKINS[hid]||[]).find(q=>q.id==id):null}
 function skApply(p){const k=skEq(p.id);if(k){p.color=k.c;p.hair=k.h;if(k.au){p.skAu=k.au;p.skCol=k.c;p.skBk=k.bk||null;p.skFr=k.fr||null}if(k.f)k.f(p)}
@@ -4060,6 +4060,7 @@ function skApply(p){const k=skEq(p.id);if(k){p.color=k.c;p.hair=k.h;if(k.au){p.s
 function skSync(){try{CHARS.forEach((c,i)=>{const k=skEq(c.id),v=PREV[i];v.color=k?k.c:c.color;v.hair=k?k.h:c.hair;v.skAu=k&&k.au?k.au:null;v.skBk=k&&k.bk||null;v.skFr=k&&k.fr||null})}catch(_){}}
 function skAura(p){const t=performance.now()/1000,a=p.skAu,c=a=='rgb'?'hsl('+((t*120)%360|0)+',90%,60%)':a;ctx.save();ctx.globalAlpha=.22+.08*Math.sin(t*3);ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(0,-18,24,34,0,0,7);ctx.fill();ctx.globalAlpha=.9;ctx.fillStyle=c;for(let i=0;i<5;i++){const an=t*2+i*1.2566,r=21+3*Math.sin(t*4+i);ctx.beginPath();ctx.arc(Math.cos(an)*r,-18+Math.sin(an)*r*1.3,1.8,0,7);ctx.fill()}ctx.restore()}
 
+function skT3(k){return k.t?k.t==3:!!k.fr}
 function skAc(p){const a=p.skAu;return a=='rgb'?'hsl('+((performance.now()/9)%360|0)+',90%,60%)':a}
 function skBack(p){const t=performance.now()/1000,c=skAc(p),w=Math.sin(t*5+(p.ph||0)*.3);ctx.save();
  if(p.skBk=='cape'){ctx.fillStyle=p.color;ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-8,-33);ctx.lineTo(8,-33);ctx.lineTo(14+w*2,-4);ctx.lineTo(-14+w*2,-4);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(-1,-33,2,29)}
@@ -4070,12 +4071,24 @@ function skFront(p,bob,F){const c=skAc(p),k=p.skFr;ctx.save();
  else if(k=='halo'){ctx.strokeStyle=F(c);ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(0,-58-bob,7,2.2,0,0,7);ctx.stroke()}
  else if(k=='horns'){ctx.fillStyle=F('#ff3d00');for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(sg*5,-50-bob);ctx.lineTo(sg*9.5,-59-bob);ctx.lineTo(sg*2,-51.5-bob);ctx.fill()}}
  else if(k=='santa'){ctx.fillStyle=F('#d32f2f');ctx.beginPath();ctx.moveTo(-7.5,-50-bob);ctx.quadraticCurveTo(-3,-62-bob,7,-58-bob);ctx.lineTo(8,-50-bob);ctx.fill();ctx.fillStyle=F('#fff');ctx.fillRect(-8.5,-51.5-bob,17,3);ctx.beginPath();ctx.arc(7.5,-58-bob,2.4,0,7);ctx.fill()}
+ else if(k=='helm'){const d=p.fx<0?-1:1,hy=-46-bob;
+  for(const sg of[-1,1]){ctx.fillStyle=F('#6f7c8c');ctx.beginPath();ctx.ellipse(sg*9.4,-32.5-bob,5,4,sg*.3,0,7);ctx.fill();ctx.fillStyle=F('#b9c6d6');ctx.beginPath();ctx.ellipse(sg*9.2,-33.6-bob,3.6,1.8,sg*.3,0,7);ctx.fill();ctx.strokeStyle=F(c);ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(sg*9.4,-32.5-bob,5,4,sg*.3,0,7);ctx.stroke()}
+  ctx.fillStyle=F('#7b8898');ctx.beginPath();ctx.moveTo(-7,-34-bob);ctx.lineTo(7,-34-bob);ctx.lineTo(6,-19.5-bob);ctx.lineTo(0,-17.5-bob);ctx.lineTo(-6,-19.5-bob);ctx.closePath();ctx.fill();ctx.fillStyle=F('#aab7c8');ctx.beginPath();ctx.moveTo(-7,-34-bob);ctx.lineTo(0,-34-bob);ctx.lineTo(0,-18-bob);ctx.lineTo(-6,-19.5-bob);ctx.fill();ctx.strokeStyle=F('#3c4552');ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-5.5,-25-bob);ctx.lineTo(5.5,-25-bob);ctx.stroke();
+  ctx.save();ctx.shadowColor=c;ctx.shadowBlur=6;ctx.fillStyle=F(c);ctx.beginPath();ctx.arc(0,-29.5-bob,2.2,0,7);ctx.fill();ctx.fillRect(-4.5,-22.4-bob,9,1.4);ctx.restore();
+  ctx.fillStyle=F('#5d6a7a');ctx.beginPath();ctx.arc(0,hy,8.6,Math.PI,0);ctx.fill();ctx.fillRect(-8.6,hy-.4,17.2,4.6);ctx.fillStyle=F('#93a1b3');ctx.beginPath();ctx.arc(-1.5,hy-.6,7.4,Math.PI*1.1,Math.PI*1.7);ctx.lineTo(-1.5,hy);ctx.fill();
+  ctx.fillStyle=F(c);ctx.fillRect(-1,hy-9.6,2,8.6);ctx.fillStyle=F('#2a3240');ctx.fillRect(d>0?-1.5:-8.6,hy+1.4,10,3.4);ctx.save();ctx.shadowColor=c;ctx.shadowBlur=7;ctx.fillStyle=F(c);ctx.fillRect(d>0?-.5:-7.6,hy+2.1,8,2);ctx.restore()}
+ else if(k=='band'){const d=p.fx<0?-1:1,t=performance.now()/1000,hy=-49.5-bob,w=Math.sin(t*6+(p.ph||0)*.3);
+  ctx.strokeStyle=F('#3b2d1c');ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(-7.5,-33.5-bob);ctx.lineTo(7.5,-18.5-bob);ctx.stroke();ctx.strokeStyle=F('#5a4630');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-7.5,-34.6-bob);ctx.lineTo(7.5,-19.6-bob);ctx.stroke();
+  for(let i=0;i<5;i++){const q=.1+i*.2,bx=-7.5+q*15,by=-33.5-bob+q*15;ctx.fillStyle=F('#d8b04a');ctx.fillRect(bx-.9,by-1.8,1.8,3.6);ctx.fillStyle=F('#8a5a22');ctx.fillRect(bx-.9,by-1.8,1.8,1.2)}
+  ctx.fillStyle=F('#2a2f24');ctx.fillRect(-d*8.5-1.2,-19-bob,2.4,7);ctx.fillStyle=F('#cfd6dc');ctx.beginPath();ctx.moveTo(-d*8.5-1.2,-12-bob);ctx.lineTo(-d*8.5+1.2,-12-bob);ctx.lineTo(-d*8.5,-6.5-bob);ctx.fill();
+  ctx.fillStyle=F('#c62828');ctx.fillRect(-8,hy,16,2.6);ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(-8,hy,16,.7);
+  ctx.strokeStyle=F('#c62828');ctx.lineWidth=1.9;for(const o of[0,1]){ctx.beginPath();ctx.moveTo(-d*8,hy+1.3);ctx.quadraticCurveTo(-d*(12+o*2),hy+3+w*1.6+o*2,-d*(16+o*3.5),hy+4+o*4+w*2.2);ctx.stroke()}}
  else if(k=='visor'){ctx.fillStyle=F(c);ctx.globalAlpha=.75;ctx.fillRect(-8.5,-44.6-bob,17,3.4)}
  else if(k=='headset'){ctx.strokeStyle=F('#222');ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-43-bob,9.2,Math.PI,0);ctx.stroke();ctx.fillStyle=F(c);for(const sg of[-1,1]){ctx.beginPath();ctx.arc(sg*9.2,-42-bob,2.8,0,7);ctx.fill()}}
  ctx.restore()}
 function skOpen(back){skS();SKN.back=back;if(typeof cur=='number')SKN.h=cur%CHARS.length;sfx('click');state='skn'}
 function skBuy(hid,k,dia){const s=skS();if(!unlocked(CHARS.findIndex(c=>c.id==hid))){sfx('hurt');say('Primero desbloqueá al héroe');return}
- const dp=skPrice(k.fr?SKD3:SKD);if(dia){if(SAVE.dia<dp){sfx('hurt');say('Te faltan '+(dp-SAVE.dia)+' diamantes');return}SAVE.dia-=dp}else{if(SAVE.bank<SKP){sfx('hurt');say('Te faltan '+(SKP-SAVE.bank)+' monedas');return}SAVE.bank-=SKP;retEv('spend',SKP)}
+ const dp=skPrice(skT3(k)?SKD3:SKD);if(dia){if(SAVE.dia<dp){sfx('hurt');say('Te faltan '+(dp-SAVE.dia)+' diamantes');return}SAVE.dia-=dp}else{if(SAVE.bank<SKP){sfx('hurt');say('Te faltan '+(SKP-SAVE.bank)+' monedas');return}SAVE.bank-=SKP;retEv('spend',SKP)}
  s.own[k.id]=1;s.eq[hid]=k.id;skSync();saveSv();sfx('level');say('¡Skin «'+k.n+'» desbloqueada!')}
 function skEquip(hid,id){const s=skS();s.eq[hid]=id;skSync();saveSv();sfx('click')}
 function skDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),tt=performance.now()/1000;
@@ -4088,7 +4101,7 @@ function skDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),tt=performance.now()/1000
  const opts=[{base:1,n:'Original',c:c.color,h:c.hair},...SKINS[hid].filter(k=>!k.xm||s.own[k.id])],cw=(CWd-12*(opts.length-1))/opts.length;
  opts.forEach((k,j)=>{const x=14+j*(cw+12),prem=!!k.au,has=k.base||s.own[k.id],on=k.base?!eq:(eq&&eq.id==k.id);
   ctx.fillStyle='#161a24';rrp(x,cy0,cw,ch,14);ctx.strokeStyle=on?'#7cfc9a':prem?'#b388ff':'#3a4050';ctx.lineWidth=on?3:2;rrs(x,cy0,cw,ch,14);
-  fitT(k.n,x+cw/2,cy0+28,20,prem?'#d7b8ff':'#fff',cw-16);{const rr0=k.base?'':k.xm?'Evento':k.fr?'Legendaria':k.au?'Épica':'Rara';if(rr0)dT(rr0.toUpperCase(),x+cw/2,cy0+46,'bold 12px system-ui',SKRC[rr0])}
+  fitT(k.n,x+cw/2,cy0+28,20,prem?'#d7b8ff':'#fff',cw-16);{const rr0=k.base?'':k.xm?'Evento':skT3(k)?'Legendaria':k.au?'Épica':'Rara';if(rr0)dT(rr0.toUpperCase(),x+cw/2,cy0+46,'bold 12px system-ui',SKRC[rr0])}
   const pv={...c,color:k.c,hair:k.h,skAu:k.au||null,skBk:k.bk||null,skFr:k.fr||null,x:x+cw/2+cam.x,y:(cy0+150)/KY+cam.y,fx:1,fy:0,ph:tt*6,hit:0,flash:0,down:false,weapon:'pistol'};
   ctx.save();ctx.translate(x+cw/2,cy0+150);ctx.scale(1.7,1.7);ctx.translate(-(x+cw/2),-(cy0+150));drawP(pv);ctx.restore();
   if(k.base||!prem)dT(k.base?'Sin bonus':'Solo estética',x+cw/2,cy0+205,'bold 15px system-ui','#8a92a0');else{ctx.font='bold 14px system-ui';ctx.fillStyle='#ffd54f';ctx.textAlign='center';wrapLines('★ '+(k.b||'Edición Navidad · solo estética')+(k.fr&&!k.xm?' · ¡con accesorios!':''),cw-20).forEach((t,q)=>ctx.fillText(t,x+cw/2,cy0+196+q*17))}
@@ -4096,7 +4109,7 @@ function skDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),tt=performance.now()/1000
   const by=cy0+ch-58;
   if(k.base)dbBtn(x+14,by,cw-28,44,on?'Equipada ✔':'Equipar',!on,()=>skEquip(hid,0),'#2e5a3a');
   else if(has)dbBtn(x+14,by,cw-28,44,on?'Equipada ✔':'Equipar',!on,()=>skEquip(hid,k.id),'#2e5a3a');
-  else if(prem)dbBtn(x+14,by,cw-28,44,'💠 '+skPrice(k.fr?SKD3:SKD),own,()=>skBuy(hid,k,1),'#4a2e8a');
+  else if(prem)dbBtn(x+14,by,cw-28,44,'💠 '+skPrice(skT3(k)?SKD3:SKD),own,()=>skBuy(hid,k,1),'#4a2e8a');
   else dbBtn(x+14,by,cw-28,44,'🪙 '+SKP,own,()=>skBuy(hid,k,0),'#6a4a1a')});
  dT(own?'Las skins de diamantes son especiales: aura y bonus chicos; la tercera suma capa, alas o corona. Ninguna skin cambia las armas ni salta niveles.':'Desbloqueá a '+c.name+' para comprar sus skins.',W/2,cy0+ch+22,'14px system-ui','#9aa');
  MNPD.filter(q=>q.id.slice(0,3)=='dia').forEach((p,i)=>{const bw=(CWd-24)/3,x=14+i*(bw+12);dbBtn(x,cy0+ch+34,bw,44,'💠 '+p.d.replace(' 💠','')+' · '+p.p,true,()=>{sfx('click');mnBuy(p.id)},'#1f3b5c')});

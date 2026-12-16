@@ -492,7 +492,7 @@ function melee(q){
   let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!q.pinned&&Math.abs(da)>1.2)continue;
   dmgZ(z,50*q.dmgM,q);kb(z,dx,dy,90)}
  if(q.pinned){const g=q.pinned;g.pin=null;q.pinned=null;q.imm=2.5;g.stun2=1.4;g.cd=Math.max(g.cd||0,4);dmgZ(g,70*q.dmgM,q);FX.push({x:q.x,y:q.y,R:50,t:.3,T:.3,c:'255,255,255'});banner={t:1.5,txt:'¡Libre!'}}}
-const VER='0.111';
+const VER='0.112';
 const ZN={'%':'Carnicero de ganchos','8':'El Ram','9':'El Trampero','!':'El Dominante','@':'El Espejo','4':'Suicida','5':'El Carnicero','6':'La Cazadora','7':'Licker','1':'El Perseguidor','2':'La Sombra','3':'La Reina de colmena',n:'Infectado',r:'Corredor',t:'Tanque',h:'Cazador',s:'Escupidor',m:'Boomer',w:'Bruja',c:'Carguero',k:'Fumador',a:'Blindado'};
 let lastBy='',RUN=null;
 function zn(z){return z.boss?z.nm:(ZN[z.t]||z.t)}
@@ -3976,22 +3976,28 @@ function pvDraw(cat,it,cx,cy,sc){const t=performance.now()/1000;ctx.save();ctx.t
    else{ctx.globalAlpha=Math.min(1,(1-p)*1.6);ctx.fillStyle='rgba('+rgb+',.28)';ctx.beginPath();ctx.ellipse(0,2,34,10,0,0,7);ctx.fill();for(let i=0;i<8;i++){const x=-28+i*8,h=14+11*Math.sin(t*9+i*2);ctx.fillStyle='rgba('+rgb+',.9)';ctx.beginPath();ctx.moveTo(x-5,4);ctx.quadraticCurveTo(x-4,4-h*.6,x,4-h);ctx.quadraticCurveTo(x+4,4-h*.6,x+5,4);ctx.fill();ctx.fillStyle='rgba(255,247,192,.65)';ctx.beginPath();ctx.moveTo(x-2.4,4);ctx.quadraticCurveTo(x-2,4-h*.35,x,4-h*.55);ctx.quadraticCurveTo(x+2,4-h*.35,x+2.4,4);ctx.fill()}}ctx.restore()}}
  else if(cat=='ba'){const w={c:pvCol(it.c,0),c2:pvCol(it.c2||it.c,1)};if(it.r=='Legendaria'){ctx.shadowColor=w.c2;ctx.shadowBlur=14}for(let i=0;i<3;i++){const y=-40+i*28;ctx.fillStyle='rgba(0,0,0,.35)';rrp(-16,y+3,34,24,5);ctx.fillStyle=w.c;rrp(-18,y,34,24,5);ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(-16,y+2,30,4);ctx.fillStyle=w.c2;for(let k=0;k<3;k++)ctx.fillRect(-15+k*10,y+13,6,8)}
   ctx.shadowBlur=0;const zx=36+Math.sin(t*5)*3;ctx.fillStyle='#6a8f5a';ctx.beginPath();ctx.arc(zx,-6,9,0,7);ctx.fill();ctx.fillStyle='#d33';ctx.fillRect(zx-4,-9,3,3)}
+ else if(cat=='pk'){const id=it.id;
+  if(id=='herop'){ctx.fillStyle='rgba(255,106,42,.18)';ctx.beginPath();ctx.ellipse(0,22,34,9,0,0,7);ctx.fill();const m=SKINS.maxi[1],ch=CHARS.find(q=>q.id=='maxi');pvHero(ch,m.c,m.h,m.au,m.bk,m.fr,1);for(let i=0;i<5;i++){const a=t*2+i*1.26;ctx.fillStyle='#ff9a3a';ctx.beginPath();ctx.arc(Math.cos(a)*26,-14+Math.sin(a*1.3)*22,2,0,7);ctx.fill()}ctx.fillStyle='#7cf6ff';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('+300 💠',0,38)}
+  else if(id=='xmas'){const a=SKINS.marcos.find(q=>q.id=='marcos4'),b=SKINS.amelie.find(q=>q.id=='amelie4');ctx.save();ctx.translate(-20,0);ctx.scale(.85,.85);pvHero(CHARS.find(q=>q.id=='marcos'),a.c,a.h,a.au,a.bk,a.fr,1);ctx.restore();ctx.save();ctx.translate(20,0);ctx.scale(.85,.85);pvHero(CHARS.find(q=>q.id=='amelie'),b.c,b.h,b.au,b.bk,b.fr,-1);ctx.restore();
+   for(let i=0;i<14;i++){const q=(t*.35+i*.37)%1;ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(-40+((i*53)%80)+Math.sin(t+i)*4,-40+q*80,1.6+(i%3)*.5,0,7);ctx.fill()}}
+  else{ctx.fillStyle='rgba(255,213,79,.16)';ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fill();ctx.save();ctx.rotate(Math.sin(t*1.5)*.08);ctx.font='bold 44px system-ui';ctx.textAlign='center';ctx.fillStyle='#ffd54f';ctx.shadowColor='#ffd54f';ctx.shadowBlur=14;ctx.fillText('⭐',0,15);ctx.restore();ctx.font='bold 12px system-ui';ctx.fillStyle='#7cf6ff';ctx.fillText('+20 💠 por día',0,34)}}
  else if(cat=='ia'){pvHero(CHARS[0],it.c,it.h,it.au,it.bk,it.fr,1)}
  else if(cat=='sk'){const fx=Math.sin(t*.9)>0?1:-1,k=it.k;pvHero(it.ch,k.c,k.h,k.au,k.bk,k.fr,fx)}
  ctx.restore()}
-const PVD={tr:'Así se ve el rastro de tus balas al disparar.',de:'Así se ve el efecto cuando derrotás a un zombi.',fr:'Así se ve el marco alrededor de tu perfil en pantalla.',ex:'Teclado de José en su versión especial.',tu:'Así se ve tu torreta (también en Defensa). Mismo daño.',gr:'Así se ve la granada al volar y explotar. Mismo daño.',mo:'Así se ve el molotov y las llamas que deja. Mismo daño.',ba:'Así se ve tu barricada en Defensa y en la Base.',ia:'Así se ve tu compañero IA. Solo cambia su aspecto.'};
+const PVD={pk:'',tr:'Así se ve el rastro de tus balas al disparar.',de:'Así se ve el efecto cuando derrotás a un zombi.',fr:'Así se ve el marco alrededor de tu perfil en pantalla.',ex:'Teclado de José en su versión especial.',tu:'Así se ve tu torreta (también en Defensa). Mismo daño.',gr:'Así se ve la granada al volar y explotar. Mismo daño.',mo:'Así se ve el molotov y las llamas que deja. Mismo daño.',ba:'Así se ve tu barricada en Defensa y en la Base.',ia:'Así se ve tu compañero IA. Solo cambia su aspecto.'};
 function pvOpen(cat,it){PV={cat,it};sfx('click')}
 function pvModal(){if(!PV)return;const cat=PV.cat,it=PV.it,s=skS(),pw=Math.min(W-30,580),ph=Math.min(H-16,440),px=(W-pw)/2,py=(H-ph)/2,sh=ph-56-150,sx=px+16,sy=py+54;
  ctx.fillStyle='rgba(0,0,0,.78)';ctx.fillRect(0,0,W,H);dbHit(0,0,W,H,()=>{PV=null});dbHit(px,py,pw,ph,()=>{});
- let rar='',name=it.n,desc=PVD[cat]||'',bon='',lab='',on=true,fn=null,col='#4a2e8a';
+ let rar='',name=it.n||(it.q&&it.q.n),desc=PVD[cat]||'',bon='',lab='',on=true,fn=null,col='#4a2e8a';
  if(cat=='sk'){const k=it.k,hid=it.ch.id,i=SKN.h,own=unlocked(i),eq=skEq(hid),has=k.base||s.own[k.id],act=k.base?!eq:(eq&&eq.id==k.id),prem=!!k.au;name=k.n;rar=k.base?'':k.xm?'Evento':k.fr?'Legendaria':k.au?'Épica':'Rara';desc='Así se ve '+it.ch.name+' con esta skin.';bon=k.base?'Sin bonus':prem?'★ '+(k.b||'Edición Navidad · solo estética'):'Solo estética';
   if(k.base||has){lab=act?'Equipada ✔':'Equipar';on=!act;fn=()=>skEquip(hid,k.base?0:k.id);col='#2e5a3a'}else if(prem){lab='💠 '+skPrice(k.fr?SKD3:SKD);on=own;fn=()=>skBuy(hid,k,1)}else{lab='🪙 '+SKP;on=own;fn=()=>skBuy(hid,k,0);col='#6a4a1a'}}
+ else if(cat=='pk'){const q=it.q,have=owns(q.id);rar=q.id=='xmas'?'Edición limitada':q.id=='herop'?'Pack':'Suscripción';desc=it.desc;bon=q.d.replace(/^Pack /,'');if(q.id=='plus')bon='20 💠 por día · pista premium · marco Plus';lab=have?'Ya lo tenés ✔':(q.id=='plus'?(isPlus()?'Renovar · ':'Comprar · ')+'USD 4,99':'Comprar · '+q.p);on=!have;fn=()=>{sfx('click');mnBuy(q.id)};col='#1f3b5c'}
  else{const has=s.cos[it.id],eq=s.cq[cat]==it.id;rar=it.r||'';bon=it.b?(it.bh?'★ ':'')+it.b:'Solo estética';if(it.xm&&!it.r)rar='Evento';
   lab=has?(eq?'Quitar ✔':'Equipar'):it.pl?'Con Pase Plus':(it.coin?'🪙 '+it.p:'💠 '+skPrice(it.p));on=has||!it.pl;fn=()=>dshCos(cat,it);col=has?'#2e5a3a':it.coin?'#6a4a1a':'#4a2e8a'}
  const rc=rar?SKRC[rar]||'#b388ff':'#7cf6ff';dbPanel(px,py,pw,ph,rc,'#12151d');
  fitT(name,W/2,py+34,27,'#fff',pw-120);if(rar)dT(rar.toUpperCase(),W/2,py+49,'bold 12px system-ui',rc);
  ctx.fillStyle='#0a0d14';rrp(sx,sy+6,pw-32,sh,14);ctx.save();rpath(sx,sy+6,pw-32,sh,14);ctx.clip();const g=ctx.createRadialGradient(W/2,sy+6+sh*.75,10,W/2,sy+6+sh*.75,sh);g.addColorStop(0,'rgba(120,140,200,.22)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(sx,sy+6,pw-32,sh);
- pvDraw(cat,cat=='sk'?{k:it.k,ch:it.ch}:it,W/2,sy+6+sh/2+(cat=='ba'?4:0),Math.min(3.1,sh/84));ctx.restore();
+ pvDraw(cat,cat=='sk'?{k:it.k,ch:it.ch}:cat=='pk'?{id:it.q.id}:it,W/2,sy+6+sh/2+(cat=='ba'?4:0),Math.min(3.1,sh/84));ctx.restore();
  ctx.font='15px system-ui';const dl=wrapLines(desc,pw-40);dl.slice(0,2).forEach((l,i)=>dT(l,W/2,sy+6+sh+24+i*19,'15px system-ui','#b8c2d4'));
  if(bon)dT(bon,W/2,sy+6+sh+24+Math.min(2,dl.length)*19+3,'bold 15px system-ui',it.bh||(cat=='sk'&&bon[0]=='★')?'#ffd54f':'#8a92a0');
  const by=py+ph-58;dbBtn(px+16,by,pw-32-136,46,lab,on,()=>{if(fn)fn()},col);dbBtn(px+pw-16-124,by,124,46,'Cerrar',true,()=>{PV=null;sfx('click')},'#2a2e38')}
@@ -4025,12 +4031,12 @@ function dshDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),m=mnS();
    ['5º casillero de cofres','Se activa mientras tengas el Pase Plus.',isPlus()?'Activo ✔':'Con Pase Plus',false,null]];
   items.forEach((it,i)=>{const x=14+(i%3)*(cw+12),y=108+(i/3|0)*(h+10);dshCard(x,y,cw,h,it[0],it[1],it[2],it[3],it[4]||(()=>{}),'#4a2e8a')})}
  else if(DSH.tab==4){const cw=(CWd-24)/3,h=340,pe=m.pe||0,left=Math.max(0,Math.ceil((pe-Date.now())/864e5)),can=isPlus()&&m.pd!=dateKey(0);
-  dbPanel(14,108,cw,h,'#ffd54f','#161a24');dT('⭐ Pase Plus',14+cw/2,142,'bold 24px system-ui','#ffd54f');
+  dbPanel(14,108,cw,h,'#ffd54f','#161a24');dT('⭐ Pase Plus',14+cw/2,142,'bold 24px system-ui','#ffd54f');pvDraw('pk',{id:'plus'},14+cw-40,126,.5);dT('👆 Tocá para verlo en grande',14+cw/2,284,'bold 12px system-ui','#7cf6ff');dbHit(14,108,cw,200,()=>pvOpen('pk',{q:{id:'plus',n:'Pase Plus',d:'',p:'USD 4,99'},desc:'28 días de ventajas: 20 💠 por día, pista premium del pase de temporada, ⚡ máximo +4, un 5º casillero de cofres y el marco Plus.'}));
   para('28 días de ventajas: 20 💠 por día, pista premium del pase de temporada (💠, dados y cosméticos), ⚡ máximo +4, un 5º casillero de cofres y el marco Plus.',28,172,cw-28,20,15,'#bcc6d6','left');
   dT(isPlus()?'Activo · quedan '+left+' días':'No activo',14+cw/2,300,'bold 17px system-ui',isPlus()?'#7cfc9a':'#8a92a0');
   dbBtn(26,316,cw-24,42,can?'Reclamar 💠 20 de hoy':isPlus()?'Hoy ya reclamaste ✔':'Reclamá cada día',can,()=>{m.pd=dateKey(0);SAVE.dia+=20;saveSv();sfx('level');say('+20 💠')},'#2e5a3a');
   dbBtn(26,368,cw-24,50,(isPlus()?'Renovar · ':'Comprar · ')+'USD 4,99',true,()=>{sfx('click');mnBuy('plus')},'#1f3b5c');
-  const pk=[MNPD[0],MNPD[1]];pk.forEach((q,i)=>{const x=14+(i+1)*(cw+12),have=owns(q.id);dbPanel(x,108,cw,h,'#b388ff','#161a24');dT(q.n,x+cw/2,142,'bold 22px system-ui','#d7b8ff');
+  const pk=[MNPD[0],MNPD[1]];pk.forEach((q,i)=>{const x=14+(i+1)*(cw+12),have=owns(q.id);dbPanel(x,108,cw,h,'#b388ff','#161a24');dT(q.n,x+cw/2,142,'bold 22px system-ui','#d7b8ff');pvDraw('pk',{id:q.id},x+cw-40,132,.5);dT('👆 Tocá para verlo en grande',x+cw/2,284,'bold 12px system-ui','#7cf6ff');dbHit(x,108,cw,200,()=>pvOpen('pk',{q:q,desc:q.id=='herop'?'Desbloquea a Maxi (Demoledor), te da su skin Magma con aura y bonus de daño, y suma 300 💠.':'Skins Papá Noel (Marcos) y Elfa (Amelie) con gorro, la estela Nieve y 150 💠. Edición limitada de Navidad.'}));
    para(q.id=='herop'?'Desbloquea a Maxi (Demoledor), te da su skin Magma con aura y bonus de daño, y suma 300 💠.':'Skins Papá Noel (Marcos) y Elfa (Amelie) con gorro, la estela Nieve y 150 💠. Edición limitada de Navidad.',x+14,172,cw-28,20,15,'#bcc6d6','left');
    dT(q.p,x+cw/2,330,'bold 22px system-ui','#ffd54f');dbBtn(x+12,h+108-70,cw-24,50,have?'Ya lo tenés ✔':'Comprar',!have,()=>{sfx('click');mnBuy(q.id)},'#1f3b5c')});
   }}

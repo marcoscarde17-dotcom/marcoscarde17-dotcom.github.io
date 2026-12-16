@@ -492,7 +492,7 @@ function melee(q){
   let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!q.pinned&&Math.abs(da)>1.2)continue;
   dmgZ(z,50*q.dmgM,q);kb(z,dx,dy,90)}
  if(q.pinned){const g=q.pinned;g.pin=null;q.pinned=null;q.imm=2.5;g.stun2=1.4;g.cd=Math.max(g.cd||0,4);dmgZ(g,70*q.dmgM,q);FX.push({x:q.x,y:q.y,R:50,t:.3,T:.3,c:'255,255,255'});banner={t:1.5,txt:'¡Libre!'}}}
-const VER='0.107';
+const VER='0.108';
 const ZN={'%':'Carnicero de ganchos','8':'El Ram','9':'El Trampero','!':'El Dominante','@':'El Espejo','4':'Suicida','5':'El Carnicero','6':'La Cazadora','7':'Licker','1':'El Perseguidor','2':'La Sombra','3':'La Reina de colmena',n:'Infectado',r:'Corredor',t:'Tanque',h:'Cazador',s:'Escupidor',m:'Boomer',w:'Bruja',c:'Carguero',k:'Fumador',a:'Blindado'};
 let lastBy='',RUN=null;
 function zn(z){return z.boss?z.nm:(ZN[z.t]||z.t)}
@@ -3883,7 +3883,7 @@ function mnEv(k){try{const m=mnS();m.ev[k]=(m.ev[k]||0)+1}catch(_){}}
 function adLeft(){return Math.max(0,MN.LIM-(mnS().n||0))}
 function owns(id){return !!mnS().own[id]}
 function isPlus(){return Date.now()<(mnS().pe||0)}
-function rewardedAd(why,cb){if(adLeft()<=0){MN.ov={k:'msg',txt:'Llegaste al límite de anuncios de hoy ('+MN.LIM+'). Mañana hay más.'};return}MN.ov={k:'ad',why,t0:performance.now(),cb};mnEv('ad_open')}
+function rewardedAd(why,cb,back){if(adLeft()<=0){MN.ov={k:'msg',txt:'Llegaste al límite de anuncios de hoy ('+MN.LIM+'). Mañana hay más.',back};return}MN.ov={k:'ad',why,t0:performance.now(),cb,back};mnEv('ad_open')}
 function mnBuy(id,cb){MN.ov={k:'buy',id,cb};mnEv('buy_open')}
 function mnGrant(id){const m=mnS();if(id=='plus'){m.pe=Math.max(Date.now(),m.pe||0)+28*864e5;skS().cos.frP=1}else if(id=='herop'){SAVE.unl.maxi=1;const k=skS();k.own.maxi2=1;k.eq.maxi='maxi2';SAVE.dia=(SAVE.dia||0)+300;m.own.herop=1;skSync()}else if(id=='xmas'){const k=skS();k.own.marcos4=1;k.own.amelie4=1;k.cos.tr5=1;SAVE.dia=(SAVE.dia||0)+150;m.own.xmas=1;skSync()}else if(id=='coins1')SAVE.bank+=1500;else if(id=='coins2')SAVE.bank+=5000;else if(id=='coins3')SAVE.bank+=15000;else if(id=='dia1')SAVE.dia=(SAVE.dia||0)+120;else if(id=='dia2')SAVE.dia=(SAVE.dia||0)+450;else if(id=='dia3')SAVE.dia=(SAVE.dia||0)+1400;else if(id=='starter'){SAVE.bank+=2000;m.own.starter=1}else m.own[id]=1;mnEv('buy_'+id);saveSv()}
 const MNPD=[{id:'herop',n:'Pack Demoledor',d:'Maxi + skin Magma + 300 💠',p:'USD 3,99',one:1},{id:'xmas',n:'Pack Navidad',d:'Skins Papá Noel y Elfa + estela Nieve + 150 💠',p:'USD 2,99',one:1},{id:'dia1',n:'Diamantes S',d:'+120 💠',p:'USD 0,99'},{id:'dia2',n:'Diamantes M',d:'+450 💠',p:'USD 2,99'},{id:'dia3',n:'Diamantes L',d:'+1400 💠',p:'USD 7,99'}];
@@ -3912,7 +3912,7 @@ function skGc(){const c=SAVE.sk&&SAVE.sk.cq&&SAVE.sk.cq.gr?cosEq('gr'):null;retu
 const SKRC={'Común':'#9aa0a8','Rara':'#4fc3f7','Épica':'#b388ff','Legendaria':'#ffb74d','Evento':'#7cfc9a'};
 function skBaB(){const c=SAVE.sk&&SAVE.sk.cq&&SAVE.sk.cq.ba?cosEq('ba'):null;return c&&c.bh?c.bh:0}
 function skRevCost(){return(DEF?40:30)*(1+RV.n)}
-function skRevAsk(){if(RV.n>=2||SAVE.dia<skRevCost())return false;MN.ov={k:'rev'};joy=[null,null];state='pause';mnEv('rev_offer');return true}
+function skRevAsk(){if(RV.n>=2||(SAVE.dia<skRevCost()&&(RV.n>0||adLeft()<=0)))return false;MN.ov={k:'rev'};joy=[null,null];state='pause';mnEv('rev_offer');return true}
 function skEndRun(){if(DEF){defEnd(false);return}state='over';overAt=performance.now();MN.overAd=0;mnEv('over');sfx('over');endRun()}
 function skRevDo(){if(DEF){const D=DEF;D.bhp=Math.max(D.bhp,D.bmax*.5);for(const z of Z){if(z.x<DBX+260){if(!z.boss)z.x+=220;z.stun2=2}}FX.push({x:DBX,y:H/2,R:300,t:.5,T:.5,c:'124,246,255'});addShake(8);sfx('level');state='play';mnEv('rev_use_def');return}for(const p of P){p.down=false;p.hp=Math.round(p.maxhp*.6);p.rev=0;p.imm=3;p.pinned=null}for(const z of Z){const dx=z.x-P[0].x,dy=z.y-P[0].y,d=Math.hypot(dx,dy)||1;if(d<320){const f=z.boss?30:Math.max(0,300-d)*.6;z.x+=dx/d*f;z.y+=dy/d*f;z.pin=null;if(!z.boss)z.stun2=1.5}}FX.push({x:P[0].x,y:P[0].y,R:300,t:.5,T:.5,c:'124,246,255'});addShake(8);sfx('level');state='play';mnEv('rev_use')}
 const DSH={tab:0};
@@ -3939,7 +3939,7 @@ function dshDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),m=mnS();
   const items=[
    ['Dados de cartas ×5','Cambiá las cartas al subir de nivel. Tenés '+dice()+' dados.','💠 15',true,()=>dshSpend(15,()=>{SAVE.dice=dice()+5})],
    ['Energía de Defensa +5 ⚡','Hasta 3 veces por día (hoy '+ex+'/3).',ex>=3?'Límite de hoy':'💠 20',ex<3,()=>dshSpend(20,()=>{defEnTick();const d=SAVE.def;d.en=Math.min(EN_MAX,d.en+5);m.e=ex+1})],
-   ['Revivir en partida','Al caer: revivir por 💠 30 y luego 60 (Campaña/Supervivencia); en Defensa, reparar la barricada por 💠 40 y luego 80. Máx. 2.','Aparece al caer',false,null],
+   ['Revivir en partida','Al caer: la 1ª vez con 💠 30 (Defensa: 💠 40, repara la barricada) o mirando un anuncio gratis; la 2ª solo con 💠 (60 / 80). Máx. 2.','Aparece al caer',false,null],
    ['Duplicar recompensa','En la pantalla de resultado aparece «×2 por 💠 20».','En el resultado',false,null],
    ['Abrir cofre ya','En los Cofres de Defensa, junto al precio en monedas hay un botón de 💠.','En Cofres',false,null],
    ['5º casillero de cofres','Se activa mientras tengas el Pase Plus.',isPlus()?'Activo ✔':'Con Pase Plus',false,null]];
@@ -4031,7 +4031,7 @@ function mnDraw(){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.setLineDas
  if(mnCan('den'))mnBtnDraw('den',W-226,404,202,40,'▶ +5 ⚡ (anuncio)');
  const o=MN.ov;if(!o)return;
  ctx.fillStyle='rgba(0,0,0,.82)';ctx.fillRect(0,0,W,H);const cx=W/2,cy=H/2;ctx.fillStyle='#161a24';rrp(cx-250,cy-160,500,320,18);ctx.strokeStyle='#6fb6ff';ctx.lineWidth=3;rrs(cx-250,cy-160,500,320,18);ctx.textAlign='center';
- if(o.k=='rev'){const c=skRevCost(),ok=SAVE.dia>=c;ctx.fillStyle='#ff5252';ctx.font='bold 30px system-ui';ctx.fillText(DEF?'¡CAYÓ LA BARRICADA!':'¡CAÍSTE!',cx,cy-100);ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.fillText(DEF?'Repararla al 50% de vida':'Revivir con 60% de vida',cx,cy-56);ctx.fillStyle='#bbb';ctx.font='16px system-ui';ctx.fillText(DEF?'y aturdir a los zombis cercanos':'y empujar a los zombis que te rodean',cx,cy-30);ctx.fillStyle='#7cf6ff';ctx.font='bold 18px system-ui';ctx.fillText('Tenés 💠 '+SAVE.dia+' · máximo 2 por partida',cx,cy+6);mnBtnDraw('claim',cx-205,cy+60,200,54,ok?(DEF?'Reparar · 💠 ':'Revivir · 💠 ')+c:'Faltan diamantes');mnBtnDraw('x',cx+5,cy+60,200,54,'Terminar partida');if(!ok)MNB.claim=null;return}
+ if(o.k=='rev'){const c=skRevCost(),ok=SAVE.dia>=c;ctx.fillStyle='#ff5252';ctx.font='bold 30px system-ui';ctx.fillText(DEF?'¡CAYÓ LA BARRICADA!':'¡CAÍSTE!',cx,cy-100);ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.fillText(DEF?'Repararla al 50% de vida':'Revivir con 60% de vida',cx,cy-56);ctx.fillStyle='#bbb';ctx.font='16px system-ui';ctx.fillText(DEF?'y aturdir a los zombis cercanos':'y empujar a los zombis que te rodean',cx,cy-30);ctx.fillStyle='#7cf6ff';ctx.font='bold 18px system-ui';ctx.fillText('Tenés 💠 '+SAVE.dia+' · '+(RV.n==0?'1ª vez: diamantes o anuncio':'2ª vez: solo diamantes'),cx,cy+6);const f=RV.n==0;mnBtnDraw('claim',cx-205,cy+(f?44:60),200,54,ok?(DEF?'Reparar · 💠 ':'Revivir · 💠 ')+c:'Faltan diamantes');if(f)mnBtnDraw('adrev',cx+5,cy+44,200,54,'▶ Ver anuncio','gratis · 1ª vez');else MNB.adrev=null;mnBtnDraw('x',f?cx-100:cx+5,cy+(f?108:60),200,f?40:54,'Terminar partida');if(!ok)MNB.claim=null;return}
  if(o.k=='msg'){ctx.fillStyle='#fff';ctx.font='bold 21px system-ui';ctx.fillText(o.txt.slice(0,44),cx,cy-20);ctx.fillText(o.txt.slice(44),cx,cy+10);mnBtnDraw('x',cx-90,cy+80,180,48,'Cerrar');return}
  if(o.k=='ad'){const el=(performance.now()-o.t0)/1000,rdy=el>=5;ctx.fillStyle='#ffd54f';ctx.font='bold 26px system-ui';ctx.fillText('ANUNCIO DE PRUEBA',cx,cy-110);ctx.fillStyle='#bbb';ctx.font='15px system-ui';ctx.fillText('Acá se verá un anuncio real en la versión final.',cx,cy-80);
   ctx.fillStyle='#262c3a';ctx.fillRect(cx-200,cy-56,400,90);ctx.fillStyle='#556';ctx.font='bold 40px system-ui';ctx.fillText('AD',cx,cy+3);
@@ -4040,10 +4040,10 @@ function mnDraw(){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.setLineDas
   mnBtnDraw('x',cx+5,cy+84,200,50,'Cerrar (sin premio)');return}
  if(o.k=='buy'){const p=MNP.concat(MNPD).find(q=>q.id==o.id);ctx.fillStyle='#ff8a65';ctx.font='bold 16px system-ui';ctx.fillText('COMPRA DE PRUEBA · no se cobra nada',cx,cy-120);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.fillText(p.n,cx,cy-70);ctx.fillStyle='#bbb';ctx.font='16px system-ui';ctx.fillText(p.d,cx,cy-36,460);ctx.fillStyle='#ffd54f';ctx.font='bold 30px system-ui';ctx.fillText(p.p,cx,cy+16);
   mnBtnDraw('claim',cx-205,cy+84,200,50,'Confirmar');mnBtnDraw('x',cx+5,cy+84,200,50,'Cancelar')}}
-function mnClose(){MN.ov=null}
+function mnClose(){const b=MN.ov&&MN.ov.back;MN.ov=b||null}
 function mnDone(){const o=MN.ov;if(!o)return;MN.ov=null;if(o.k=='rev'){SAVE.dia-=skRevCost();RV.n++;skRevDo();saveSv();return}if(o.k=='ad'){const m=mnS();m.n++;mnEv('ad_claim_'+o.why);saveSv();sfx('pick');o.cb&&o.cb()}else if(o.k=='buy'){mnGrant(o.id);sfx('pick');o.cb&&o.cb()}}
 function mnReady(){const o=MN.ov;return o&&(o.k=='buy'||(o.k=='rev'&&SAVE.dia>=skRevCost())||(o.k=='ad'&&performance.now()-o.t0>=5000))}
-function mnTap(x,y){const o=MN.ov;if(!o)return;if(o.k=='rev'){if(mnIn('x',x,y)){MN.ov=null;skEndRun()}else if(mnIn('claim',x,y)&&mnReady())mnDone();return}if(o.k=='msg'||mnIn('x',x,y)){sfx('click');mnClose();return}if(mnIn('claim',x,y)&&mnReady())mnDone()}
+function mnTap(x,y){const o=MN.ov;if(!o)return;if(o.k=='rev'){if(mnIn('x',x,y)){MN.ov=null;skEndRun()}else if(mnIn('claim',x,y)&&mnReady())mnDone();else if(RV.n==0&&mnIn('adrev',x,y)){sfx('click');rewardedAd('revive',()=>{RV.n++;skRevDo();saveSv()},{k:'rev'})}return}if(o.k=='msg'||mnIn('x',x,y)){sfx('click');mnClose();return}if(mnIn('claim',x,y)&&mnReady())mnDone()}
 function mnKey(c){const o=MN.ov;if(!o)return;if(o.k=='rev'){if(c=='Escape'){MN.ov=null;skEndRun()}else if((c=='Enter'||c=='Space')&&mnReady())mnDone();return}if(c=='Escape'||o.k=='msg'){mnClose();return}if((c=='Enter'||c=='Space')&&mnReady())mnDone()}
 function mnDbl(k){return k=='over'?(state=='over'&&typeof lastReward=='number'&&lastReward>0&&!MN.overAd&&performance.now()-overAt>600):k=='cres'?(state=='cres'&&CR&&CR.reward>0&&!CR.ad&&performance.now()-CR.at>500):(state=='dres'&&DEF&&DEF.res&&DEF.res.rw>0&&!DEF.res.ad&&performance.now()-DEF.resAt>600)}
 function mnDblDo(k){if(SAVE.dia<20){sfx('hurt');say('Te faltan '+(20-SAVE.dia)+' diamantes');return}SAVE.dia-=20;sfx('pick');if(k=='over'){SAVE.bank+=lastReward;lastReward*=2;MN.overAd=1}else if(k=='cres'){SAVE.bank+=CR.reward;CR.reward*=2;CR.ad=1}else{const r=DEF.res;SAVE.bank+=r.rw;r.rw*=2;r.ad=1}saveSv()}

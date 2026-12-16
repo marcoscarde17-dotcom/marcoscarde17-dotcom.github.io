@@ -492,7 +492,7 @@ function melee(q){
   let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!q.pinned&&Math.abs(da)>1.2)continue;
   dmgZ(z,50*q.dmgM,q);kb(z,dx,dy,90)}
  if(q.pinned){const g=q.pinned;g.pin=null;q.pinned=null;q.imm=2.5;g.stun2=1.4;g.cd=Math.max(g.cd||0,4);dmgZ(g,70*q.dmgM,q);FX.push({x:q.x,y:q.y,R:50,t:.3,T:.3,c:'255,255,255'});banner={t:1.5,txt:'¡Libre!'}}}
-const VER='0.109';
+const VER='0.110';
 const ZN={'%':'Carnicero de ganchos','8':'El Ram','9':'El Trampero','!':'El Dominante','@':'El Espejo','4':'Suicida','5':'El Carnicero','6':'La Cazadora','7':'Licker','1':'El Perseguidor','2':'La Sombra','3':'La Reina de colmena',n:'Infectado',r:'Corredor',t:'Tanque',h:'Cazador',s:'Escupidor',m:'Boomer',w:'Bruja',c:'Carguero',k:'Fumador',a:'Blindado'};
 let lastBy='',RUN=null;
 function zn(z){return z.boss?z.nm:(ZN[z.t]||z.t)}
@@ -3921,17 +3921,52 @@ function skRevCost(){return(DEF?40:30)*(1+RV.n)}
 function skRevAsk(){if(RV.n>=2||(SAVE.dia<skRevCost()&&(RV.n>0||adLeft()<=0)))return false;MN.ov={k:'rev'};joy=[null,null];state='pause';mnEv('rev_offer');return true}
 function skEndRun(){if(DEF){defEnd(false);return}state='over';overAt=performance.now();MN.overAd=0;mnEv('over');sfx('over');endRun()}
 function skRevDo(){if(DEF){const D=DEF;D.bhp=Math.max(D.bhp,D.bmax*.5);for(const z of Z){if(z.x<DBX+260){if(!z.boss)z.x+=220;z.stun2=2}}FX.push({x:DBX,y:H/2,R:300,t:.5,T:.5,c:'124,246,255'});addShake(8);sfx('level');state='play';mnEv('rev_use_def');return}for(const p of P){p.down=false;p.hp=Math.round(p.maxhp*.6);p.rev=0;p.imm=3;p.pinned=null}for(const z of Z){const dx=z.x-P[0].x,dy=z.y-P[0].y,d=Math.hypot(dx,dy)||1;if(d<320){const f=z.boss?30:Math.max(0,300-d)*.6;z.x+=dx/d*f;z.y+=dy/d*f;z.pin=null;if(!z.boss)z.stun2=1.5}}FX.push({x:P[0].x,y:P[0].y,R:300,t:.5,T:.5,c:'124,246,255'});addShake(8);sfx('level');state='play';mnEv('rev_use')}
+
+/* ===== v0.110 CUPONES: se validan contra coupons.json (hashes) del sitio ===== */
+function cpS(){const k=SAVE.cp=SAVE.cp||{};k.used=k.used||{};return k}
+function cpDisc(){const d=SAVE.cp&&SAVE.cp.disc;return d&&Date.now()<d.until?d.pct:0}
+function skPrice(p){const d=cpDisc();return d?Math.max(1,Math.round(p*(100-d)/100)):p}
+function cpSha(str){const rr=(n,x)=>(x>>>n)|(x<<(32-n)),K=[],H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];let pr=2,c=0;for(;c<64;pr++){let ok=1;for(let i=2;i*i<=pr;i++)if(pr%i==0){ok=0;break}if(ok){K[c++]=(Math.pow(pr,1/3)*4294967296)|0}}
+ const b=[];for(let i=0;i<str.length;i++)b.push(str.charCodeAt(i)&255);const L=b.length*8;b.push(128);while(b.length%64!=56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:(L>>>(i*8))&255);
+ for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=(b[o+i*4]<<24)|(b[o+i*4+1]<<16)|(b[o+i*4+2]<<8)|b[o+i*4+3];for(let i=16;i<64;i++){const s0=rr(7,w[i-15])^rr(18,w[i-15])^(w[i-15]>>>3),s1=rr(17,w[i-2])^rr(19,w[i-2])^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+  let[a,bb,cc,d,e,f,g,h]=H;for(let i=0;i<64;i++){const S1=rr(6,e)^rr(11,e)^rr(25,e),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,S0=rr(2,a)^rr(13,a)^rr(22,a),mj=(a&bb)^(a&cc)^(bb&cc),t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=cc;cc=bb;bb=a;a=(t1+t2)|0}
+  H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+cc)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
+ return H.map(x=>('00000000'+(x>>>0).toString(16)).slice(-8)).join('')}
+function cpGive(rs){const out=[];for(const r of rs){
+ if(r.t=='dia'){SAVE.dia=(SAVE.dia||0)+r.n;out.push('+'+r.n+' 💠')}
+ else if(r.t=='bank'){SAVE.bank+=r.n;out.push('+'+r.n+' 🪙')}
+ else if(r.t=='skin'){const hid=Object.keys(SKINS).find(h=>SKINS[h].some(k=>k.id==r.id));const k=hid&&SKINS[hid].find(q=>q.id==r.id);if(k){skS().own[k.id]=1;out.push('Skin «'+k.n+'»')}}
+ else if(r.t=='cos'){const cat=Object.keys(COS).find(c=>COS[c].some(q=>q.id==r.id));const it=cat&&COS[cat].find(q=>q.id==r.id);if(it){skS().cos[it.id]=1;out.push(it.n)}}
+ else if(r.t=='hero'){const c=CHARS.find(q=>q.id==r.id);if(c){SAVE.unl[c.id]=1;out.push('Héroe '+c.name)}}
+ else if(r.t=='plus'){const m=mnS();m.pe=Math.max(Date.now(),m.pe||0)+r.d*864e5;skS().cos.frP=1;out.push('Pase Plus '+r.d+' días')}
+ else if(r.t=='disc'){cpS().disc={pct:r.pct,until:Date.now()+r.days*864e5};out.push('−'+r.pct+'% en 💠 por '+r.days+' días')}}
+ skSync();saveSv();return out}
+async function cpRedeem(raw){
+ const code=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<4)return{ok:0,m:'Escribí el código del cupón.'};
+ let res,j;try{res=await fetch('coupons.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw 0;j=await res.json()}catch(e){return{ok:0,m:'No se pudo verificar el cupón. Revisá tu conexión e intentá de nuevo.'}}
+ const hd=res.headers.get('Date'),now=hd?new Date(hd).getTime():Date.now(),h=cpSha('DZ|'+code),c=(j.coupons||[]).find(q=>q.h==h);
+ if(!c)return{ok:0,m:'Cupón inválido. Revisá que esté bien escrito.'};
+ if(now<Date.parse(c.from+'T00:00:00-03:00'))return{ok:0,m:'Este cupón todavía no está activo.'};
+ if(now>Date.parse(c.until+'T23:59:59-03:00'))return{ok:0,m:'Este cupón ya venció.'};
+ const u=cpS().used;if(u[h])return{ok:0,m:'Ya canjeaste este cupón.'};
+ u[h]=now;const out=cpGive(c.r||[]);mnEv('coupon_ok');return{ok:1,m:'¡Cupón canjeado'+(c.n?' · '+c.n:'')+'! '+out.join(' · ')}}
+function cpOpen(){if(document.getElementById('cpov'))return;sfx('click');const d=document.createElement('div');d.id='cpov';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif';
+ d.innerHTML='<div style="background:#161a24;border:3px solid #b388ff;border-radius:18px;padding:22px;width:min(92vw,430px);color:#fff;text-align:center"><div style="font-size:24px;font-weight:bold;color:#ffd54f">🎟 Canjear cupón</div><div style="margin:8px 0 14px;color:#aab;font-size:14px">Escribí el código que viste en nuestras redes</div><input id="cpin" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:22px;text-align:center;letter-spacing:2px;padding:10px;border-radius:10px;border:2px solid #556;background:#0d0f14;color:#fff;text-transform:uppercase"><div id="cpmsg" style="min-height:48px;margin:12px 0;font-size:15px;line-height:1.35"></div><div style="display:flex;gap:10px"><button id="cpok" style="flex:1;font-size:18px;font-weight:bold;padding:12px;border-radius:12px;border:2px solid #7cfc9a;background:#2e5a3a;color:#fff">Canjear</button><button id="cpx" style="flex:1;font-size:18px;font-weight:bold;padding:12px;border-radius:12px;border:2px solid #667;background:#2a2e38;color:#fff">Cerrar</button></div></div>';
+ document.body.appendChild(d);const inp=d.querySelector('#cpin'),msg=d.querySelector('#cpmsg'),ok=d.querySelector('#cpok');let busy=0;
+ for(const ev of['keydown','keyup','keypress'])inp.addEventListener(ev,e=>{e.stopPropagation()});
+ const go=async()=>{if(busy)return;busy=1;ok.disabled=true;msg.style.color='#bbb';msg.textContent='Verificando…';const r=await cpRedeem(inp.value);busy=0;ok.disabled=false;msg.style.color=r.ok?'#7cfc9a':'#ff8a80';msg.textContent=r.m;if(r.ok){sfx('level');inp.value=''}else sfx('hurt')};
+ ok.onclick=go;inp.addEventListener('keydown',e=>{if(e.key=='Enter')go()});d.querySelector('#cpx').onclick=()=>{d.remove()};setTimeout(()=>inp.focus(),50)}
 const DSH={tab:0};
 function dshCos(cat,it){const s=skS();if(s.cos[it.id]){s.cq[cat]=s.cq[cat]==it.id?null:it.id;saveSv();sfx('click');return}
  if(it.pl){sfx('hurt');say('Se consigue con el Pase Plus');return}
- if(it.coin){if(SAVE.bank<it.p){sfx('hurt');say('Te faltan '+(it.p-SAVE.bank)+' monedas');return}SAVE.bank-=it.p;retEv('spend',it.p)}else{if(SAVE.dia<it.p){sfx('hurt');say('Te faltan '+(it.p-SAVE.dia)+' diamantes');return}SAVE.dia-=it.p}
+ if(it.coin){if(SAVE.bank<it.p){sfx('hurt');say('Te faltan '+(it.p-SAVE.bank)+' monedas');return}SAVE.bank-=it.p;retEv('spend',it.p)}else{const pp=skPrice(it.p);if(SAVE.dia<pp){sfx('hurt');say('Te faltan '+(pp-SAVE.dia)+' diamantes');return}SAVE.dia-=pp}
  s.cos[it.id]=1;s.cq[cat]=it.id;saveSv();sfx('level');say('¡'+it.n+' desbloqueado!')}
 function dshSpend(n,f){if(SAVE.dia<n){sfx('hurt');say('Te faltan '+(n-SAVE.dia)+' diamantes');return}SAVE.dia-=n;f();saveSv();sfx('pick')}
 function dshCard(x,y,w,h,t,d,bt,on,f,col,st){dbPanel(x,y,w,h,st||'#3a4252','#161a24');fitT(t,x+14,y+28,19,'#fff',w-28,'left');para(d,x+14,y+52,w-28,18,14,'#9aa6b8','left');dbBtn(x+12,y+h-52,w-24,40,bt,on,f,col||'#4a2e8a')}
 function dshDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),m=mnS();
  ctx.fillStyle='rgba(6,8,16,.97)';ctx.fillRect(0,0,W,H);
- dbBtn(14,8,132,44,'← Skins',true,()=>{sfx('click');state='skn'},'#2a2e38');
- dT('TIENDA 💠',W/2-30,40,'bold 28px system-ui','#7cf6ff');dbPill(W-322,8,150,44,'🪙 '+SAVE.bank,'#ffd54f');dbPill(W-160,8,146,44,'💠 '+SAVE.dia,'#7cf6ff');
+ dbBtn(14,8,132,44,'← Skins',true,()=>{sfx('click');state='skn'},'#2a2e38');dbBtn(156,8,136,44,'🎟 Cupón',true,()=>cpOpen(),'#3a2e6a');
+ dT('TIENDA 💠',W/2-10,40,'bold 28px system-ui','#7cf6ff');{const dd=cpDisc();if(dd)dT('🎟 Cupón activo: −'+dd+'% en 💠 (skins y cosméticos) hasta el '+new Date(SAVE.cp.disc.until).toLocaleDateString('es-AR'),W/2-10,56,'bold 12px system-ui','#7cfc9a')}dbPill(W-322,8,150,44,'🪙 '+SAVE.bank,'#ffd54f');dbPill(W-160,8,146,44,'💠 '+SAVE.dia,'#7cf6ff');
  const tabs=['Estilo','Objetos','Barricada e IA','Comodidad','Pase y Packs'],tw=(CWd-32)/5;
  tabs.forEach((t,i)=>{const x=14+i*(tw+8),on=DSH.tab==i;ctx.fillStyle=on?'#2a3350':'#161a24';rrp(x,60,tw,38,10);ctx.strokeStyle=on?'#7cf6ff':'#3a4050';ctx.lineWidth=2;rrs(x,60,tw,38,10);fitT(t,x+tw/2,85,17,on?'#fff':'#9aa',tw-8);dbHit(x,60,tw,38,()=>{DSH.tab=i;sfx('click')})});
 
@@ -3939,7 +3974,7 @@ function dshDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),m=mnS();
   rows.forEach((r,ri)=>{const tall=DSH.tab==2,RH=tall?140:92,CH=tall?104:68,y0=106+ri*RH,L=COS[r[0]].filter(q=>!q.xm||s.cos[q.id]),n=L.length,cw=Math.min(240,(CWd-8*(n-1))/n);dT(r[1],16,y0+12,'bold 14px system-ui','#9aa','left');
    L.forEach((it,j)=>{const x=14+j*(cw+8),y=y0+18,has=s.cos[it.id],eq=s.cq[r[0]]==it.id;ctx.fillStyle='#161a24';rrp(x,y,cw,CH,12);ctx.strokeStyle=eq?'#7cfc9a':(it.r?SKRC[it.r]:'#3a4050');ctx.lineWidth=2;rrs(x,y,cw,CH,12);if(it.r){ctx.font='bold 11px system-ui';ctx.fillStyle=SKRC[it.r];ctx.textAlign='left';ctx.fillText(it.r.toUpperCase(),x+10,y+36);fitT(it.n,x+10,y+20,15,'#fff',cw-20,'left')}else{ctx.fillStyle=skC(it.c);ctx.beginPath();ctx.arc(x+cw-16,y+16,7,0,7);ctx.fill();fitT(it.n,x+10,y+22,15,'#fff',cw-40,'left')}
     if(tall)fitT(it.b||'Solo estética',x+10,y+54,13,it.bh?'#ffd54f':'#8a92a0',cw-18,'left');
-    dbBtn(x+8,y+CH-38,cw-16,32,has?(eq?'Quitar ✔':'Equipar'):it.pl?'Con Pase Plus':(it.coin?'🪙 ':'💠 ')+it.p,has||!it.pl,()=>dshCos(r[0],it),has?'#2e5a3a':'#4a2e8a')})});
+    dbBtn(x+8,y+CH-38,cw-16,32,has?(eq?'Quitar ✔':'Equipar'):it.pl?'Con Pase Plus':(it.coin?'🪙 '+it.p:'💠 '+skPrice(it.p)),has||!it.pl,()=>dshCos(r[0],it),has?'#2e5a3a':'#4a2e8a')})});
   dT(DSH.tab==1?'Cambian el aspecto de torretas, granadas y molotov (también en Defensa). El daño es el mismo.':DSH.tab==2?'La barricada conserva su habilidad y vida: solo cambia el aspecto. La skin de IA tapa la skin del héroe solo en el compañero.':'Los cosméticos no cambian el juego: solo el estilo.',W/2,H-10,'13px system-ui','#8a92a0')}
  else if(DSH.tab==3){const cw=(CWd-24)/3,h=186,ex=(m.e||0);
   const items=[
@@ -3994,12 +4029,12 @@ function skFront(p,bob,F){const c=skAc(p),k=p.skFr;ctx.save();
  ctx.restore()}
 function skOpen(back){skS();SKN.back=back;if(typeof cur=='number')SKN.h=cur%CHARS.length;sfx('click');state='skn'}
 function skBuy(hid,k,dia){const s=skS();if(!unlocked(CHARS.findIndex(c=>c.id==hid))){sfx('hurt');say('Primero desbloqueá al héroe');return}
- const dp=k.fr?SKD3:SKD;if(dia){if(SAVE.dia<dp){sfx('hurt');say('Te faltan '+(dp-SAVE.dia)+' diamantes');return}SAVE.dia-=dp}else{if(SAVE.bank<SKP){sfx('hurt');say('Te faltan '+(SKP-SAVE.bank)+' monedas');return}SAVE.bank-=SKP;retEv('spend',SKP)}
+ const dp=skPrice(k.fr?SKD3:SKD);if(dia){if(SAVE.dia<dp){sfx('hurt');say('Te faltan '+(dp-SAVE.dia)+' diamantes');return}SAVE.dia-=dp}else{if(SAVE.bank<SKP){sfx('hurt');say('Te faltan '+(SKP-SAVE.bank)+' monedas');return}SAVE.bank-=SKP;retEv('spend',SKP)}
  s.own[k.id]=1;s.eq[hid]=k.id;skSync();saveSv();sfx('level');say('¡Skin «'+k.n+'» desbloqueada!')}
 function skEquip(hid,id){const s=skS();s.eq[hid]=id;skSync();saveSv();sfx('click')}
 function skDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),tt=performance.now()/1000;
  ctx.fillStyle='rgba(6,8,16,.97)';ctx.fillRect(0,0,W,H);
- dbBtn(14,8,132,44,'← Atrás',true,()=>{sfx('click');state=SKN.back||'select'},'#2a2e38');dbBtn(156,8,170,44,'🛍 Tienda 💠',true,()=>{sfx('click');state='dsh'},'#3a2e6a');
+ dbBtn(14,8,132,44,'← Atrás',true,()=>{sfx('click');state=SKN.back||'select'},'#2a2e38');dbBtn(156,8,170,44,'🛍 Tienda 💠',true,()=>{sfx('click');state='dsh'},'#3a2e6a');{const dd=cpDisc();if(dd)dT('🎟 −'+dd+'% en 💠',W/2-40,62,'bold 13px system-ui','#7cfc9a')}
  dT('SKINS',W/2-40,40,'bold 30px system-ui','#ffd54f');dbPill(W-322,8,150,44,'🪙 '+SAVE.bank,'#ffd54f');dbPill(W-160,8,146,44,'💠 '+SAVE.dia,'#7cf6ff');
  const n=CHARS.length,tw=(CWd-6*(n-1))/n;
  CHARS.forEach((c,i)=>{const x=14+i*(tw+6),on=i==SKN.h,own=unlocked(i);ctx.fillStyle=on?'#2a3350':'#161a24';rrp(x,60,tw,38,10);ctx.strokeStyle=on?'#ffd54f':'#3a4050';ctx.lineWidth=2;rrs(x,60,tw,38,10);fitT((own?'':'🔒 ')+c.name,x+tw/2,85,16,on?'#fff':'#9aa',tw-8);dbHit(x,60,tw,38,()=>{SKN.h=i;sfx('click')})});
@@ -4014,7 +4049,7 @@ function skDraw(){DBH=[];CX0=14;CWd=W-28;const s=skS(),tt=performance.now()/1000
   const by=cy0+ch-58;
   if(k.base)dbBtn(x+14,by,cw-28,44,on?'Equipada ✔':'Equipar',!on,()=>skEquip(hid,0),'#2e5a3a');
   else if(has)dbBtn(x+14,by,cw-28,44,on?'Equipada ✔':'Equipar',!on,()=>skEquip(hid,k.id),'#2e5a3a');
-  else if(prem)dbBtn(x+14,by,cw-28,44,'💠 '+(k.fr?SKD3:SKD),own,()=>skBuy(hid,k,1),'#4a2e8a');
+  else if(prem)dbBtn(x+14,by,cw-28,44,'💠 '+skPrice(k.fr?SKD3:SKD),own,()=>skBuy(hid,k,1),'#4a2e8a');
   else dbBtn(x+14,by,cw-28,44,'🪙 '+SKP,own,()=>skBuy(hid,k,0),'#6a4a1a')});
  dT(own?'Las skins de diamantes son especiales: aura y bonus chicos; la tercera suma capa, alas o corona. Ninguna skin cambia las armas ni salta niveles.':'Desbloqueá a '+c.name+' para comprar sus skins.',W/2,cy0+ch+22,'14px system-ui','#9aa');
  MNPD.filter(q=>q.id.slice(0,3)=='dia').forEach((p,i)=>{const bw=(CWd-24)/3,x=14+i*(bw+12);dbBtn(x,cy0+ch+34,bw,44,'💠 '+p.d.replace(' 💠','')+' · '+p.p,true,()=>{sfx('click');mnBuy(p.id)},'#1f3b5c')});
